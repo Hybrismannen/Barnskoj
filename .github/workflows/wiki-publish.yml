@@ -52,11 +52,15 @@ jobs:
           echo "GitHub API authenticated token successfully (HTTP 200)."
           target="https://github.com/${GITHUB_REPOSITORY}.wiki.git"
           export GIT_TERMINAL_PROMPT=0
-          askpass="$(mktemp)"
-          printf '#!/bin/sh\ncase "$1" in *Username*) printf "x-access-token" ;; *Password*) printf "%%s" "$WIKI_TOKEN" ;; esac\n' > "$askpass"
-          chmod 700 "$askpass"
-          export GIT_ASKPASS="$askpass"
-          trap 'rm -f "$askpass"' EXIT
+          # Use an in-memory Git HTTP Basic auth header. Never embed PAT in the URL,
+          # repository config, scripts, output or commits. The header applies only
+          # to this job's subprocesses.
+          basic="$(printf 'x-access-token:%s' "$WIKI_TOKEN" | base64 -w0)"
+          unset WIKI_TOKEN
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0='http.https://github.com/.extraheader'
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $basic"
+          unset basic
           if ! git ls-remote "$target" HEAD >/dev/null; then
             echo "::error::Unable to authenticate to Wiki Git. Check Wiki initialization and BARNSKOJ_WIKI_TOKEN authorization."
             exit 1

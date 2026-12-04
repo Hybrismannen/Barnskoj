@@ -37,12 +37,13 @@ class TestDashboard(unittest.TestCase):
             else:
                 self.assertEqual(o["source"],"records/"+o["id"]+".md")
 
-    def test_gate_is_still_blocked_and_unverified(self):
+    def test_gate_is_blocked_for_images_but_wiki_is_verified(self):
         g=self.snapshot["gate"]
         self.assertEqual(g["readiness"],"BLOCKED")
         self.assertEqual(g["original_image_requirements"],526)
         self.assertEqual(g["original_images_confirmed"],0)
-        self.assertFalse(g["wiki_remote_publication_verified"])
+        self.assertTrue(g["wiki_remote_publication_verified"])
+        self.assertRegex(g["wiki_remote_sha"],r"^[0-9a-f]{40}$")
         self.assertFalse(self.snapshot["public_deployment_authorised"])
         self.assertTrue(self.snapshot["read_only"])
 

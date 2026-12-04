@@ -50,9 +50,9 @@ function renderMetrics(){
  $("metrics").innerHTML=cards.map(([label,n,note])=>`<div class="metric"><span>${escapeHtml(label)}</span><strong>${n}</strong><small>${escapeHtml(note)}</small></div>`).join("");
  $("gate-badge").textContent=g.readiness;
  $("gate-detail").innerHTML=`<div class="gate-item"><span>Wiki remote och SHA</span><strong class="gate-warning">${g.wiki_remote_publication_verified?"Verifierad":"Ej verifierad"}</strong></div>
- <div class="gate-item"><span>Originalbilder med proveniens</span><strong class="gate-warning">${g.original_images_confirmed} / ${g.original_image_requirements}</strong></div>
+ <div class="gate-item"><span>Historiska bildkällor (frivillig research)</span><strong class="gate-warning">${g.original_images_confirmed} / ${g.original_image_requirements}</strong></div>
  <div class="gate-item"><span>Publiceringsrätt</span><strong class="gate-warning">Inte beviljad</strong></div>
- <div class="callout">Infrastructure/WP02 får utvecklas som läsande arbetsyta enligt separat Director-beslut. Innehållsproduktion och publicering är fortfarande blockerade.</div>`;
+ <div class="callout">Repositoryt, forskning, innehåll och prototyper får utvecklas utan att alla 526 historiska bildkällor är verifierade. Publicering och försäljning kräver separata rättighets- och kvalitetsbeslut för de bilder och material som faktiskt används.</div>`;
  const grades=m.research_grades||{};const total=m.entities;
  $("quality").innerHTML=["Q0","Q1","Q2","Q3"].map(q=>`<div class="qrow"><span>${q}</span><div class="track" role="img" aria-label="${q}: ${grades[q]||0} av ${total}"><span style="width:${100*(grades[q]||0)/Math.max(total,1)}%"></span></div><b>${grades[q]||0}</b></div>`).join("");
 }

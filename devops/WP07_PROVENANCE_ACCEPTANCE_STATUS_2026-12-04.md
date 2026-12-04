@@ -18,7 +18,7 @@
 - Evidence submission packages satisfying structural acceptance: **0 / 526**.
 - Missing creators, source/identity examinations and image-specific archive references remain substantive, not just missing fields in a software system.
 - Human image-source examination and separately documented licence/IP permissions are required; neither the Commons search results nor museum-object records demonstrate these.
-- `devops/PRE_WP_STATUS.json`: `readiness=BLOCKED`. The Wiki remote publication is verified. No automatic production/release authority.
+- Under the superseding 2026-12-04 Director decision, `devops/PRE_WP_STATUS.json` now reports `readiness=READY_FOR_WORK`. The Wiki remote publication is verified, and 526-source provenance is a **progressive, optional research backlog**. No automatic production/release authority.
 
 ## Exact path to progression
 1. Inspect a real original image and its authoritative archive/publisher metadata for one target.
@@ -28,4 +28,4 @@
 5. Seek and document item- and product-specific licensing for any reproduction; separate source confirmation from `APPROVED_FOR_DESIGN`.
 6. Regenerate/validate the canonical gate and preserve HOLD until all source and human conditions pass.
 
-**Conclusion:** Review infrastructure and durable research corpus are ready; 526 independent source examinations and decisions are not complete. The counter must remain 0/526 until actual supporting evidence is verified.
+**Conclusion:** Review infrastructure and durable research corpus are ready; 526 independent source examinations remain uncompleted but are **not prerequisites for repository/content work**. The research counter must remain 0/526 until actual supporting evidence is verified. Publication requires separate product-specific rights approval.

@@ -8,7 +8,7 @@ on:
       - '.github/workflows/wiki-publish.yml'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: barnskoj-wiki-publish
   cancel-in-progress: false
@@ -34,6 +34,21 @@ jobs:
             echo "::error::BARNSKOJ_WIKI_TOKEN is missing. Supply a token authorized to read and write the repository Wiki Git remote; the default GITHUB_TOKEN must not silently substitute."
             exit 1
           fi
+      - name: Assess scoped GitHub Actions token for Wiki Git
+        env:
+          ACTION_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="https://github.com/${GITHUB_REPOSITORY}.wiki.git"
+          read_code="$(curl --silent --location --user "x-access-token:${ACTION_TOKEN}" \
+            --output /dev/null --write-out '%{http_code}' \
+            "${target}/info/refs?service=git-upload-pack")"
+          write_code="$(curl --silent --location --user "x-access-token:${ACTION_TOKEN}" \
+            --output /dev/null --write-out '%{http_code}' \
+            "${target}/info/refs?service=git-receive-pack")"
+          echo "Repository-scoped GitHub token Wiki read: HTTP ${read_code}"
+          echo "Repository-scoped GitHub token Wiki write: HTTP ${write_code}"
       - name: Push and verify managed Markdown pages
         env:
           WIKI_TOKEN: ${{ secrets.BARNSKOJ_WIKI_TOKEN }}

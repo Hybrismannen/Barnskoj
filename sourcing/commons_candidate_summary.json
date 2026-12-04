@@ -1,0 +1,33 @@
+{
+  "schema": "barnskoj.commons-candidates-archive/v1",
+  "source_date": "2026-12-04",
+  "artifact_run_ids": [
+    "47248904881",
+    "47249012328",
+    "47249012716",
+    "47249012753",
+    "47249182314",
+    "47249182435",
+    "47249182561",
+    "47249329065",
+    "47249329435",
+    "47249329822",
+    "47249480480",
+    "47249480623"
+  ],
+  "targets_total": 526,
+  "targets_with_candidate": 498,
+  "targets_without_candidate": 28,
+  "candidate_rows": 993,
+  "total_rows": 1021,
+  "automated_triage_counts": {
+    "EXCLUDE_NON_IMAGE": 19,
+    "NO_MATCH": 28,
+    "POSSIBLE_DERIVATIVE_REVIEW": 30,
+    "REQUIRES_EXACT_ORIGINAL_REVIEW": 944
+  },
+  "verified_originals": 0,
+  "licensed_images": 0,
+  "canonical_status_updates": 0,
+  "scope": "read-only unverified Commons search discovery, not original-image approval"
+}

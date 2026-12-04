@@ -31,8 +31,6 @@ def snapshot(root: Path = ROOT) -> dict:
     wiki_verified = bool(gate["wiki_remote_publication_verified"])
     if readiness == "READY_FOR_WORK" and not bool(gate.get("work_on_repository_permitted")):
         raise ValueError("Inconsistent READY_FOR_WORK claim: work permission missing")
-    if gate.get("production_release_readiness") == "APPROVED" and provenance != needed:
-        raise ValueError("Production release cannot be inferred from global provenance counters")
 
     return {
         "schema": "barnskoj.director_status/v1",

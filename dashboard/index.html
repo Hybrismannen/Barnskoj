@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="sv"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Barnskoj — Arbetsyta</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a href="#main" class="skip">Hoppa till innehåll</a>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Huvudnavigation">
+<div class="brand"><div class="brandmark" aria-hidden="true">B<span>●</span></div><div><strong>Barnskoj</strong><small>Research &amp; production</small></div></div>
+<p class="nav-caption">ARBETSOMRÅDEN</p>
+<nav id="navigation"></nav>
+<div class="sidebar-end"><div class="mini-status"><span class="statusdot"></span> Läsande arbetsyta</div><small>Inga publicerings- eller rättighetsbeslut kan göras här.</small></div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+<div class="main-col">
+<header class="topbar"><div class="trail"><button id="menu" class="menu" aria-label="Öppna meny" aria-expanded="false">☰</button><span>Barnskoj <span aria-hidden="true">/</span> <b id="crumb">Översikt</b></span></div><div class="metadata"><span id="freshness">Snapshot</span><span class="pill warning">INGEN LIVE-DRIFT</span></div></header>
+<main id="main" tabindex="-1">
+<section class="page-head"><div><p class="eyebrow">BDH-WX-WP02 · KÄLLBASERAD ARBETSYTA</p><h1 id="page-title">Översikt</h1><p id="subtitle">Vad finns, vad saknas och vad kan göras härnäst?</p></div><button id="copy" class="quiet-action">Kopiera vyadress</button></section>
+<div class="notice" role="note"><strong>Arbetsyta under teknisk granskning.</strong> Data visas som en daterad repository-snapshot. Material, publicering och bildrättigheter är inte godkända. <a id="policy-link" target="_blank" rel="noopener noreferrer">Visa beslut om infrastrukturarbete</a>.</div>
+<section class="metrics" id="metrics" aria-label="Registrerade huvudmått"></section>
+<div class="content-grid">
+<section class="panel browser" aria-label="Utforska innehåll">
+<div class="panel-head"><div><h2 id="browser-heading">Utforska registret</h2><p id="browser-description">Sök i kulturreferenser, motiv, samlingar och aktiviteter.</p></div><span class="readonly">ENDAST LÄSÅTKOMST</span></div>
+<div class="filters"><label>Sök<input id="search" type="search" placeholder="Namn, ID, tema …" autocomplete="off"></label><label>Epok<select id="era"><option value="">Alla epoker</option></select></label><label>Forskningsnivå<select id="grade"><option value="">Alla nivåer</option><option value="Q0">Q0 – utan källa</option><option value="Q1">Q1 – källspår</option><option value="Q2">Q2 – partiellt belagd</option><option value="Q3">Q3 – verifierad</option></select></label></div>
+<div class="results-count" id="results-count" aria-live="polite"></div><div id="results" class="results" role="group" aria-label="Välj ett objekt"></div><div class="pagination"><button id="previous">Föregående</button><span id="pagecount"></span><button id="next">Nästa</button></div>
+</section>
+<section class="panel inspector" aria-label="Objektinspektör">
+<div class="inspect-top"><p class="eyebrow" id="selected-id">VÄLJ ETT OBJEKT</p><span id="selected-state"></span></div><h2 id="selected-title">Välj ett objekt i registret</h2>
+<div class="modes" role="group" aria-label="Perspektiv"><button data-mode="BRIEF" aria-pressed="true">BRIEF</button><button data-mode="MAP" aria-pressed="false">MAP</button><button data-mode="AUDIT" aria-pressed="false">AUDIT</button></div>
+<div id="detail" class="detail" aria-live="polite"></div>
+<div class="inspect-foot"><a id="source-link" href="#" target="_blank" rel="noopener noreferrer">Öppna exakt källfil ↗</a></div>
+</section>
+</div>
+<section class="bottom">
+<div class="panel info-panel"><div class="panel-head"><h2>Forskningens kvalitet</h2><span>Kulturreferenser</span></div><div id="quality" class="quality"></div><p class="fineprint">Q-nivå anger forskningsstatus, inte rätt att avbilda eller sälja en figur.</p></div>
+<div class="panel info-panel"><div class="panel-head"><h2>Förgrindar för innehåll</h2><span id="gate-badge" class="pill warning">BLOCKED</span></div><div id="gate-detail"></div></div>
+</section>
+</main><footer>Barnskoj · BDH Workspace Experience · Read-only WP02 candidate · Ingen publicering eller licensauktoritet</footer>
+</div></div><div id="toast" role="status" aria-live="polite" class="toast" hidden></div>
+<script type="module" src="./app.js"></script>
+</body></html>

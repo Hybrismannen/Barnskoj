@@ -65,8 +65,9 @@ def build(existing):
             "era":split(o["era_ids"]),"themes":split(o["theme_ids"]),
             "formats":split(o["format_ids"]),"collection":o["collection_id"] or None,
             "source":("records/"+oid+".md" if typ=="entity" else
-                "creative/motifs.json" if typ=="motif" else
+                "creative/motifs.json" if typ=="original_motif_concept" else
                 "production/activities.csv" if typ=="activity_prototype" else
+                "catalog/decades/collections.csv" if typ=="book_collection" else
                 "discovery/search.csv"),
             "relations":relations,"activity":activity,
             "warning":motif.get("identity_warning") if motif else None})

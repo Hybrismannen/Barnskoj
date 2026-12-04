@@ -9,6 +9,14 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "audit_image_provenance.py"
 
 class ProvenanceAuditTests(unittest.TestCase):
+    def test_primary_source_leads_do_not_grant_rights(self):
+        p = subprocess.run([sys.executable, str(ROOT / "scripts" / "validate_provenance_leads.py")],
+                           cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(p.returncode, 0, p.stderr + p.stdout)
+        d = json.loads(p.stdout)
+        self.assertEqual(d["verified_images_from_leads"], 0)
+        self.assertGreater(d["source_leads"], 0)
+
     def run_audit(self, *args):
         p = subprocess.run([sys.executable, str(SCRIPT), *args], cwd=ROOT,
                            capture_output=True, text=True)

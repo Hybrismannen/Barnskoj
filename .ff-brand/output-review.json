@@ -1,0 +1,30 @@
+{
+  "schema": "ff.bdh.output-review/v1",
+  "reviewedAt": "2026-12-04",
+  "reviewedBy": "BDH automated source/render testing — NOT a human review",
+  "reviewedFiles": [
+    "dashboard/index.html",
+    "dashboard/styles.css"
+  ],
+  "roomsChecked": [
+    "BDH-R04",
+    "BDH-R05",
+    "BDH-R06",
+    "BDH-R07",
+    "BDH-R08",
+    "BDH-R09"
+  ],
+  "evidenceRefs": [
+    "https://github.com/Hybrismannen/Barnskoj/actions/runs/47242746298",
+    "https://github.com/Hybrismannen/Barnskoj/pull/6",
+    "dashboard/tests/browser.mjs",
+    "dashboard/README.md"
+  ],
+  "identity": "T1 independent Barnskoj identity; corporate FF palette not applied",
+  "reviewState": "REVIEW_REQUIRED",
+  "visualInspection": "Human review not recorded; automated Chromium screenshots are evidence candidates only",
+  "accessibility": "Automated axe scope under execution; no WCAG certification",
+  "seo": "Not approved for public indexing or deployment; noindex directive",
+  "rights": "No third-party image display, image rights or publication authorisation claimed",
+  "note": "Records review scope and HOLD honestly; required by portable House guard. It is not a Director acceptance, deployment certificate or rights clearance."
+}

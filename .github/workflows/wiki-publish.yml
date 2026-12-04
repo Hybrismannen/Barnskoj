@@ -78,6 +78,20 @@ jobs:
             exit 1
           fi
           echo "Public Wiki Git remote read verified."
+          # Inspect Git smart-HTTP endpoints using Basic auth (status only).
+          # These checks cannot grant rights or change wiki files.
+          read_probe="$(curl --silent --location --user "x-access-token:${WIKI_TOKEN}" \
+            --output /dev/null --write-out '%{http_code} %{content_type}' \
+            "${target}/info/refs?service=git-upload-pack")"
+          write_probe="$(curl --silent --location --user "x-access-token:${WIKI_TOKEN}" \
+            --output /dev/null --write-out '%{http_code} %{content_type}' \
+            "${target}/info/refs?service=git-receive-pack")"
+          echo "Authenticated Wiki Git read endpoint: ${read_probe}"
+          echo "Authenticated Wiki Git write endpoint: ${write_probe}"
+          if [[ "${write_probe}" != 200* ]]; then
+            echo "::error::Wiki Git write is not available to this PAT. Confirm the secret matches the intended classic token and wiki Git permissions."
+            exit 1
+          fi
           git clone --quiet "$target" "$RUNNER_TEMP/barnskoj-wiki"
           for f in wiki-src/*.md; do
             cp "$f" "$RUNNER_TEMP/barnskoj-wiki/$(basename "$f")"

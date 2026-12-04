@@ -1,6 +1,6 @@
 {
   "schema": "barnskoj.dashboard/v1",
-  "source_revision": "42fc5ed6a5eb5a3b5acc40e1961e7079d62009cd",
+  "source_revision": "46310d11fbe6fa5af9be89de8f2bc41bc4065580",
   "snapshot_date": "2026-12-04",
   "source_kind": "REPOSITORY_SNAPSHOT",
   "read_only": true,
@@ -29,7 +29,6 @@
   "gate": {
     "automatic_private_use_permission": false,
     "blockers": [
-      "Wiki pages have not been published AND remote SHA independently recorded",
       "526 image provenance records remain unverified"
     ],
     "franchise_families": 10,
@@ -47,8 +46,8 @@
     "right_to_sell_granted_automatically": false,
     "schema": "barnskoj.pre_wp/v2",
     "wiki_prepared": true,
-    "wiki_remote_publication_verified": false,
-    "wiki_remote_sha": null
+    "wiki_remote_publication_verified": true,
+    "wiki_remote_sha": "9fcbd0d3aacd5aea901367bed3d94ddb811a3144"
   },
   "objects": [
     {

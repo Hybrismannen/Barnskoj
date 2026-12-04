@@ -1,5 +1,8 @@
 # Barnskoj
 
+> **BDH WP02 — Interaktiv Barnskoj-arbetsyta (kandidat):** [Dashboard och lokal körinstruktion](dashboard/README.md) · [Granska gränssnittskoden](dashboard/index.html) · [Avgränsat Director-beslut](docs/director/BDH-WP02-INFRASTRUCTURE-EXCEPTION-2026-12-04.md). Detta är ett faktiskt läsande gränssnitt över daterad metadata, **ännu inte publicerat eller driftgodkänt**. Innehållsgrinden för Wiki, samtliga 526 bildbehov och aktiviteter gäller fortfarande utan undantag.
+
+
 **Lek, skapa, klura och upptäck – för barn, unga och vuxna.**
 
 

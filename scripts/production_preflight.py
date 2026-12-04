@@ -23,7 +23,7 @@ def preflight():
         or r["accessibility_review"] != "PASS"
         or r["human_review"] != "PASS"
     ]
-    external_ready = upstream["readiness"] == "READY_FOR_HUMAN_WP_REVIEW"
+    external_ready = upstream["readiness"] == "READY_FOR_WORK"
     return {
         "schema": "barnskoj.production-preflight/v1",
         "mode": "READ_ONLY",
@@ -37,9 +37,12 @@ def preflight():
         "unreviewed_activity_ids": unresolved,
         "human_rights_decisions_recorded": len(decisions),
         "new_WP_eligible_for_human_review": external_ready,
+        "repository_work_permitted": external_ready,
+        "image_library_provenance_is_optional_for_work": True,
+        "product_release_requires_asset_specific_rights_review": True,
         "activity_publication_approved": False,
         "central_CDX_admission_verified_by_this_script": False,
-        "note": "READY_FOR_HUMAN_WP_REVIEW never means licensed, published, or approved for commercial distribution."
+        "note": "READY_FOR_WORK authorizes repository and content development, not release. Original-image provenance is progressive research; rights/QA/human approval are mandatory for assets actually published."
     }
 
 def main():

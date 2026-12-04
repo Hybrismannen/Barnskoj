@@ -1,6 +1,6 @@
 """Read-only Barnskoj Director UX integration checks.
 
-These checks must not promote BLOCKED prerequisites to READY.
+These checks distinguish open repository work from unapproved asset publication.
 """
 import json
 import subprocess
@@ -22,7 +22,7 @@ class DirectorWorkspaceTests(unittest.TestCase):
         self.assertEqual(state["overview"]["research_entities"], 485)
         self.assertEqual(state["overview"]["activity_prototypes"], 3)
         self.assertEqual(state["overview"]["published_print_assets"], 0)
-        self.assertEqual(state["risks"]["new_work_round_gate"], "BLOCKED")
+        self.assertEqual(state["risks"]["new_work_round_gate"], "READY_FOR_WORK")
         self.assertEqual(state["risks"]["wiki_remote_publication_verified"],
                          json.loads((ROOT / "devops/PRE_WP_STATUS.json").read_text(encoding="utf-8"))["wiki_remote_publication_verified"])
         self.assertEqual(state["risks"]["image_provenance_needed"], 526)
@@ -40,7 +40,7 @@ class DirectorWorkspaceTests(unittest.TestCase):
     def test_summary_is_honest(self):
         summary = to_markdown(snapshot())
         self.assertIn("NOT LIVE", summary)
-        self.assertIn("BLOCKED", summary)
+        self.assertIn("READY_FOR_WORK", summary)
         self.assertIn("0 / 526", summary)
         self.assertIn(f"**Wiki remote verified:** {str(snapshot()['risks']['wiki_remote_publication_verified']).lower()}", summary)
 
@@ -51,10 +51,11 @@ class DirectorWorkspaceTests(unittest.TestCase):
             (folder / "devops").mkdir()
             metrics = json.loads((ROOT / "discovery/metrics.json").read_text(encoding="utf-8"))
             gate = json.loads((ROOT / "devops/PRE_WP_STATUS.json").read_text(encoding="utf-8"))
-            gate["readiness"] = "READY"
+            gate["readiness"] = "READY_FOR_WORK"
+            gate["work_on_repository_permitted"] = False
             (folder / "discovery/metrics.json").write_text(json.dumps(metrics), encoding="utf-8")
             (folder / "devops/PRE_WP_STATUS.json").write_text(json.dumps(gate), encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "Inconsistent READY claim"):
+            with self.assertRaisesRegex(ValueError, "Inconsistent READY_FOR_WORK claim"):
                 snapshot(folder)
 
     def test_fail_closed_if_research_grades_do_not_match_entities(self):
@@ -76,7 +77,7 @@ class DirectorWorkspaceTests(unittest.TestCase):
         self.assertIn("docs/director/START_HERE.md", home)
         for label in ("Översikt", "Arbete", "Beslut", "Risker", "System", "Evidens"):
             self.assertIn(label, guide)
-        self.assertIn("BLOCKED", guide)
+        self.assertIn("READY_FOR_WORK", guide)
         self.assertIn("inte", guide)
         self.assertIn("scripts/director_status.py", guide)
 

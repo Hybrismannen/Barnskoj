@@ -26,11 +26,11 @@ def snapshot(root: Path = ROOT) -> dict:
     if not 0 <= provenance <= needed:
         raise ValueError("Invalid image provenance counters")
     readiness = gate["readiness"]
-    if readiness not in ("BLOCKED", "READY"):
-        raise ValueError("Unrecognised pre-WP gate state")
+    if readiness not in ("BLOCKED", "READY_FOR_WORK"):
+        raise ValueError("Unrecognised repository-work gate state")
     wiki_verified = bool(gate["wiki_remote_publication_verified"])
-    if readiness == "READY" and (not wiki_verified or provenance != needed):
-        raise ValueError("Inconsistent READY claim: Wiki or provenance gate incomplete")
+    if readiness == "READY_FOR_WORK" and not bool(gate.get("work_on_repository_permitted")):
+        raise ValueError("Inconsistent READY_FOR_WORK claim: work permission missing")
 
     return {
         "schema": "barnskoj.director_status/v1",
@@ -51,11 +51,14 @@ def snapshot(root: Path = ROOT) -> dict:
             "image_provenance_confirmed": provenance,
             "image_provenance_needed": needed,
             "blockers": list(gate.get("blockers", [])),
+            "image_provenance_backlog": int(gate.get("image_provenance_backlog", needed - provenance)),
+            "image_provenance_policy": gate.get("image_provenance_policy", "UNSPECIFIED"),
         },
         "systems": {
             "cdx_source_label": metrics.get("cdx_standing"),
             "runtime_verified": False,
             "product_release_granted": False,
+            "repository_work_permitted": readiness == "READY_FOR_WORK",
         },
         "limits": [
             "This is a snapshot from checked-in files, not a live operational queue.",
@@ -84,7 +87,9 @@ def to_markdown(data: dict) -> str:
         "",
         f"**Pre-new-WP gate:** {risk['new_work_round_gate']}",
         f"**Wiki remote verified:** {str(risk['wiki_remote_publication_verified']).lower()}",
-        f"**Complete image provenance:** {risk['image_provenance_confirmed']} / {risk['image_provenance_needed']}",
+        f"**Image provenance (optional research backlog):** {risk['image_provenance_confirmed']} / {risk['image_provenance_needed']}",
+        "**Repository development is independent from archive-wide image provenance.**",
+        "**Product release remains subject to asset-specific licence, human and QA reviews.**",
         "",
         "**Open blockers from source:**",
         *[f"- {x}" for x in risk["blockers"]],

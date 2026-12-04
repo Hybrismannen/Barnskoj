@@ -1,5 +1,8 @@
 # Director decision — narrow infrastructure exception for BDH WP02
 
+> **Efterföljande överordnat Director-direktiv 2026-12-04:** Den tidigare generella 526-bilders/Wiki-förgrinden för arbete i Barnskoj-repositoryt har upphävts. Detta dokument bevaras som **historisk beslutsspårning** för det då avgränsade BDH-WX-WP02-undantaget; dess äldre text om fortsatt global utvecklingsspärr är inte längre gällande. Produkt-/bildpublicering kräver fortfarande produktspecifika rättighets- och kvalitetsbeslut. Aktuell styrning: [PRE_WP_STATUS](../../devops/PRE_WP_STATUS.json) och [release-grind](../../production/RELEASE_GATE.md).
+
+
 **Decision date:** 2026-12-04  
 **Decision authority:** Director, explicit acceptance in this conversation of the proposal to distinguish read-only workspace development from content and publication work  
 **Scope:** only **BDH-WX-WP02 — Barnskoj dashboard** within the two-WP Brand & Design House Workspace Experience programme  

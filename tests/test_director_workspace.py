@@ -23,7 +23,8 @@ class DirectorWorkspaceTests(unittest.TestCase):
         self.assertEqual(state["overview"]["activity_prototypes"], 3)
         self.assertEqual(state["overview"]["published_print_assets"], 0)
         self.assertEqual(state["risks"]["new_work_round_gate"], "BLOCKED")
-        self.assertEqual(state["risks"]["wiki_remote_publication_verified"],\n                         json.loads((ROOT / "devops/PRE_WP_STATUS.json").read_text(encoding="utf-8"))["wiki_remote_publication_verified"])
+        self.assertEqual(state["risks"]["wiki_remote_publication_verified"],
+                         json.loads((ROOT / "devops/PRE_WP_STATUS.json").read_text(encoding="utf-8"))["wiki_remote_publication_verified"])
         self.assertEqual(state["risks"]["image_provenance_needed"], 526)
         self.assertEqual(state["risks"]["image_provenance_confirmed"], 0)
         self.assertFalse(state["systems"]["product_release_granted"])

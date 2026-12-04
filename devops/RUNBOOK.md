@@ -32,6 +32,9 @@ Redigera [wiki_sources.csv](../sourcing/wiki_sources.csv), [bildkravsregistret](
 
 För att godkänna nästa iteration krävs explicit `python scripts/check_wp_prerequisites.py --require-ready`; för närvarande returnerar den **BLOCKED**. Wiki-publishing styrs av [Wiki-runbook](../docs/WIKI_WORKFLOW.md). Källbevakningen ger PR för mänsklig granskning och har ännu inte ersatt någon kanonisk uppgift automatiskt.
 
-## BDH-WX-WP02 — särskilt avgränsad infrastrukturtillämpning (2026-12-04)
+## WP06 – revisionsbar förproduktionskontroll
+`python scripts/production_preflight.py` visar aktuell Wiki-grind, bildproveniens, fyra human-reviewfält per aktivitet och antalet registrerade mänskliga rättighetsbeslut utan att skriva eller markera någon aktivitet som publicerad. `python scripts/production_preflight.py --require-ready` returnerar kod 2 tills Wiki och **alla** 526 proveniensposter har passerat `check_wp_prerequisites.py`. En grön förgrind ger endast `READY_FOR_HUMAN_WP_REVIEW`, inte tillstånd till produktutgivning eller CDX-admission. En människa måste fortfarande besluta om rättigheter, tryck, tillgänglighet och release per asset.
 
-Director har godkänt att **endast källbaserad, läsande dashboardutveckling** inom BDH-WX-WP02 genomförs som infrastrukturarbete före den ordinarie innehålls-WP-grinden. [Exakt beslut och begränsningar](../docs/director/BDH-WP02-INFRASTRUCTURE-EXCEPTION-2026-12-04.md). Detta tillstånd **ändrar inte** `devops/PRE_WP_STATUS.json`, `--require-ready`, 526 bildkrav, Wiki-kravet eller begränsningar för materialproduktion och publikation. Read-only dashboard är inte en content-WP och ingen publicerings-/licensrätt.
+
+### WP06 – körbar revisionskontroll
+Kör `python scripts/production_preflight.py` lokalt eller starta `wp06-production-preflight.yml` manuellt från Actions på `main`. Arbetsflödet skriver ett JSON-artefakt och en sammanfattning, men ändrar inga kanoniska källposter. `--require-ready` ska ge exit 2 när bilder saknar verifierad proveniens och exit 0 enbart när de externa förutsättningarna är uppfyllda. Båda fallen får endast avse mänsklig WP-prövning – aldrig automatisk release. Artefaktens retention är 30 dagar och relevant rapport bör arkiveras som evidens vid beslut.

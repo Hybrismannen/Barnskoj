@@ -1,0 +1,51 @@
+name: Barnskoj WP07 original-image evidence audit
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'images/requirements.csv'
+      - 'images/staged_requirements.csv'
+      - 'sourcing/provenance_acceptance_queue.csv'
+      - 'sourcing/provenance_evidence_submissions.csv'
+      - 'sourcing/provenance_primary_object_leads.csv'
+      - 'scripts/audit_provenance_evidence.py'
+      - 'tests/test_wp07_evidence_acceptance.py'
+      - '.github/workflows/wp07-evidence-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate WP07 fail-closed tests
+        run: python -m unittest discover -s tests -p test_wp07_evidence_acceptance.py -v
+      - name: Build a reproducible evidence audit (no approvals)
+        run: |
+          mkdir -p artifacts
+          python scripts/audit_provenance_evidence.py --require-coverage > artifacts/wp07-evidence-audit.json
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          status=json.loads(Path("artifacts/wp07-evidence-audit.json").read_text())
+          assert not status["production_release_authorized"]
+          assert not status["automatic_canonical_promotion"]
+          summary=("## WP07 evidence validation\n"
+             f"- Targets: {status['unique_target_ids']}/{status['total_targets']}\n"
+             f"- Evidence packages structurally complete: {status['evidence_packages_structurally_complete']}\n"
+             f"- Provenance confirmed in canonical register: {status['canonical_original_provenance_confirmed']}\n"
+             f"- Remaining: {status['source_requirements_remaining']}\n"
+             "- Rights and production authorizations: NOT GRANTED\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f: f.write(summary)
+          print(summary)
+          PY
+      - name: Archive evidence audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: wp07-evidence-audit-${{ github.run_id }}
+          path: artifacts/wp07-evidence-audit.json
+          retention-days: 30

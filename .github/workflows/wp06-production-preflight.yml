@@ -1,0 +1,60 @@
+name: Barnskoj WP06 production preflight (read-only)
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/production_preflight.py'
+      - 'scripts/check_wp_prerequisites.py'
+      - 'tests/test_wp06_preflight.py'
+      - 'devops/PRE_WP_STATUS.json'
+      - '.github/workflows/wp06-production-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test WP06 read-only contract
+        run: python -m unittest discover -s tests -p test_wp06_preflight.py -v
+      - name: Run WP06 preflight and preserve BLOCKED gate evidence
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          python scripts/production_preflight.py > artifacts/wp06-production-preflight.json
+          python - <<'PY'
+          import json,subprocess,sys
+          from pathlib import Path
+          report=json.loads(Path("artifacts/wp06-production-preflight.json").read_text())
+          strict=subprocess.run([sys.executable,"scripts/production_preflight.py","--require-ready"],
+                                capture_output=True,text=True)
+          expected=0 if report["new_WP_eligible_for_human_review"] else 2
+          if strict.returncode!=expected:
+              raise SystemExit(f"Incorrect gate exit: {strict.returncode}, expected {expected}")
+          if report["activity_publication_approved"] or report["central_CDX_admission_verified_by_this_script"]:
+              raise SystemExit("Unsafe approval claim")
+          if report["prerequisite_status"]=="BLOCKED" and report["new_WP_eligible_for_human_review"]:
+              raise SystemExit("Contradictory gate")
+          summary=("## WP06 production preflight\n"
+                   f"- Canonical gate: {report['prerequisite_status']}\n"
+                   f"- Wiki remote verified: {report['wiki_remote_verified']}\n"
+                   f"- Original images: {report['image_provenance_verified']}/{report['image_provenance_required']}\n"
+                   f"- Activities without all human reviews: {report['activities_without_all_four_human_reviews']}/{report['activity_count']}\n"
+                   f"- Recorded rights decisions: {report['human_rights_decisions_recorded']}\n"
+                   f"- Strict mode exit: {strict.returncode} (expected {expected})\n"
+                   "- Production publication granted: NO\n")
+          with open(__import__('os').environ["GITHUB_STEP_SUMMARY"],"a") as out:
+              out.write(summary)
+          print(summary)
+          PY
+      - name: Archive read-only evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: wp06-production-preflight-${{ github.run_id }}
+          path: artifacts/wp06-production-preflight.json
+          if-no-files-found: error
+          retention-days: 30

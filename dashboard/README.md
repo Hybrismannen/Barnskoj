@@ -8,7 +8,7 @@
 
 Open a real, responsive task-first dashboard over 528 registered search objects (485 cultural-reference entities, 32 original motifs, eight planned collections and three prototypes). Objects are searchable by name/ID/theme and filterable by era/research grade. Each object has contextual **BRIEF** (meaning and current state), **MAP** (typed source-backed relationships; editorial connections are labelled), and **AUDIT** (source revision, evidence and rights restrictions) views. Views have copyable deep links, mobile navigation, a selected-object inspector, and no rights-changing commands.
 
-The home page displays existing source-backed metrics, Q-grade distributions, actual Wiki/Image pre-WP status and explicit publication HOLD. This dashboard does **not** solve those gates, grant reproduction rights or clear a prototype.
+The home page displays existing source-backed metrics, Q-grade distributions, actual Wiki status, optional historical image-provenance research backlog, repository work readiness and explicit publication HOLD. This dashboard does **not** solve those gates, grant reproduction rights or clear a prototype.
 
 ## Reproducible source
 
@@ -19,7 +19,7 @@ The generated [data.json](data.json) is a **dated, pinned repository snapshot**,
 - `production/activities.csv`, `production/assets.csv`
 - `discovery/metrics.json`, `devops/PRE_WP_STATUS.json`
 
-The deterministic [builder](build_data.py) validates counts, provenance/risk readiness and output:
+The deterministic [builder](build_data.py) validates counts, separates repository work readiness from asset publication restrictions, and checks output:
 
 ```bash
 python dashboard/build_data.py --check
@@ -40,7 +40,7 @@ The dashboard uses browser-native JavaScript and CSS; no external script, image 
 
 ## Governance
 
-The [Director infrastructure decision](../docs/director/BDH-WP02-INFRASTRUCTURE-EXCEPTION-2026-12-04.md) authorises only read-only dashboard engineering and internal review. `devops/PRE_WP_STATUS.json` remains `BLOCKED`, with 0/526 confirmed image provenance and a Wiki remote SHA not verified. Do not copy third-party pictures, inline unapproved SVGs, embed commercial/protected characters, modify image rights/production status, or turn the UI into a publication endpoint. Existing `production/RELEASE_GATE.md`, CDX and BDH guards still apply.
+The [Director infrastructure decision](../docs/director/BDH-WP02-INFRASTRUCTURE-EXCEPTION-2026-12-04.md) authorises only read-only dashboard engineering and internal review. `devops/PRE_WP_STATUS.json` now records `READY_FOR_WORK`, with 0/526 complete *optional historical provenance research* and a verified Wiki remote SHA. Production publication remains `NOT_APPROVED`: this is independent of permission to continue repository/content development. Do not copy third-party pictures, inline unapproved SVGs, embed commercial/protected characters, modify image rights/production status, or turn the UI into a publication endpoint. Existing `production/RELEASE_GATE.md`, CDX and BDH guards still apply.
 
 ## Acceptance and limits
 

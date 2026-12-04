@@ -1,0 +1,50 @@
+name: Barnskoj BDH Dashboard WP02
+on:
+  pull_request:
+    paths:
+      - 'dashboard/**'
+      - 'tests/test_bdh_dashboard.py'
+      - 'docs/director/BDH-WP02-INFRASTRUCTURE-EXCEPTION-2026-12-04.md'
+      - '.github/workflows/bdh-dashboard-wp02.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dashboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate source projection and domain boundary
+        run: |
+          python dashboard/build_data.py --check
+          python -m unittest discover -s tests -p test_bdh_dashboard.py -v
+      - name: Validate all existing Barnskoj release integrity
+        run: python scripts/doctor.py
+      - name: Install browser testing dependencies
+        working-directory: dashboard
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Exercise responsive dashboard interactions and automated accessibility
+        working-directory: dashboard
+        run: |
+          python -m http.server 8765 -d .. > /tmp/barnskoj-wp02-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" || true' EXIT
+          for i in $(seq 1 60); do if curl -fsS http://127.0.0.1:8765/dashboard/ > /dev/null; then break; fi; sleep 1; done
+          npm run test:browser
+      - name: Preserve screenshot evidence for human review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: barnskoj-wp02-five-viewports
+          path: dashboard/screenshots/*.png
+          retention-days: 7
+          if-no-files-found: warn

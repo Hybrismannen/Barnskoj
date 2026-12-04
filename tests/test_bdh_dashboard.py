@@ -26,6 +26,17 @@ class TestDashboard(unittest.TestCase):
         self.assertEqual(sum(o["type"]=="book_collection" for o in data["objects"]),8)
         self.assertEqual(len({o["id"] for o in data["objects"]}),528)
 
+    def test_source_links_resolve_to_owned_domain_registers(self):
+        for o in self.snapshot["objects"]:
+            if o["type"]=="original_motif_concept":
+                self.assertEqual(o["source"],"creative/motifs.json")
+            elif o["type"]=="book_collection":
+                self.assertEqual(o["source"],"catalog/decades/collections.csv")
+            elif o["type"]=="activity_prototype":
+                self.assertEqual(o["source"],"production/activities.csv")
+            else:
+                self.assertEqual(o["source"],"records/"+o["id"]+".md")
+
     def test_gate_is_still_blocked_and_unverified(self):
         g=self.snapshot["gate"]
         self.assertEqual(g["readiness"],"BLOCKED")

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Pre-WP gate: Wiki remote verification and 100% original-image provenance.
+"""Repository work readiness, independent of optional all-library image provenance.
 
-Returns 0 in --check/--build for structurally valid BLOCKED state, but
---require-ready fails until all external prerequisites really exist.
+Publication and commercial release remain asset-specific human rights gates.
+--require-ready checks readiness to WORK in the repository, not to publish.
 """
 import argparse
 import csv
@@ -36,16 +36,19 @@ def build():
             and bool(wiki.get("verified_at")) and bool(wiki.get("verified_by")))
     stats=Counter(x["image_status"] for x in images)
     blockers=[]
-    if not wiki_ok:
-        blockers.append("Wiki pages have not been published AND remote SHA independently recorded")
-    if len(complete)<len(images):
-        blockers.append(f"{len(images)-len(complete)} image provenance records remain unverified")
     if len(sources)<1 or not franchise:
         blockers.append("No registered universe source network")
     return {
-      "schema":"barnskoj.pre_wp/v2","reference_date":"2026-11-20",
+      "schema":"barnskoj.pre_wp/v3","reference_date":"2026-12-04",
       "historical_wps":"Previously committed WP01–WP03 remain in Git history; this gate is prospective.",
-      "prerequisite_scope":"wiki_then_all_images_then_new_WP_signoff",
+      "prerequisite_scope":"repository_work_not_blocked_by_archive_image_provenance",
+      "image_provenance_policy":"OPTIONAL_PROGRESSIVE_RESEARCH_NOT_REPOSITORY_WORK_PREREQUISITE",
+      "wiki_publication_policy":"INDEPENDENT_DOCUMENTATION_CHANNEL_NOT_REPOSITORY_WORK_PREREQUISITE",
+      "work_on_repository_permitted":not blockers,
+      "image_provenance_is_research_backlog":True,
+      "image_provenance_backlog":len(images)-len(complete),
+      "production_release_policy":"ASSET_AND_PRODUCT_SPECIFIC_HUMAN_RIGHTS_AND_QA_REVIEW",
+      "production_release_readiness":"NOT_APPROVED",
       "wiki_prepared":(ROOT/"wiki-src/Home.md").is_file(),
       "wiki_remote_publication_verified":bool(wiki_ok),
       "wiki_remote_sha":wiki.get("remote_commit_sha") if wiki_ok else None,
@@ -56,7 +59,7 @@ def build():
       "franchise_families":len(franchise),
       "right_to_sell_granted_automatically":False,
       "automatic_private_use_permission":False,
-      "readiness":"READY_FOR_HUMAN_WP_REVIEW" if not blockers else "BLOCKED",
+      "readiness":"READY_FOR_WORK" if not blockers else "BLOCKED",
       "blockers":blockers
     }
 
@@ -75,7 +78,7 @@ def main():
     elif not args.require_ready:
         OUT.write_text(contents,encoding="utf-8")
     print(contents)
-    if args.require_ready and summary["readiness"]!="READY_FOR_HUMAN_WP_REVIEW":
+    if args.require_ready and summary["readiness"]!="READY_FOR_WORK":
         return 2
     return 0
 

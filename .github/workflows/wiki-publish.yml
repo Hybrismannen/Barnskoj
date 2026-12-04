@@ -40,17 +40,36 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # Validate token via API without emitting its value or account details.
-          auth_code="$(curl --silent --output /dev/null --write-out '%{http_code}' \
+          # Inspect authenticated user identity and classic-token scopes without
+          # emitting the token value, login or API response body.
+          profile="$(mktemp)"
+          headers="$(mktemp)"
+          trap 'rm -f "$profile" "$headers"' EXIT
+          auth_code="$(curl --silent --show-error --dump-header "$headers" \
+            --output "$profile" --write-out '%{http_code}' \
             -H "Authorization: Bearer ${WIKI_TOKEN}" \
             -H "Accept: application/vnd.github+json" \
             https://api.github.com/user)"
           if [[ "$auth_code" != "200" ]]; then
-            echo "::error::Wiki PAT failed GitHub API authentication (HTTP ${auth_code}). Regenerate a classic PAT, select public_repo, and replace BARNSKOJ_WIKI_TOKEN in Actions secrets."
+            echo "::error::Wiki token was rejected by the GitHub API (HTTP ${auth_code})."
             exit 1
           fi
-          echo "GitHub API authenticated token successfully (HTTP 200)."
+          token_owner="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["login"])' "$profile")"
+          if [[ "$token_owner" != "$GITHUB_REPOSITORY_OWNER" ]]; then
+            echo "::error::BARNSKOJ_WIKI_TOKEN authenticates as an account other than the repository owner. Replace the secret with the classic PAT created under Hybrismannen."
+            exit 1
+          fi
+          scopes="$(grep -i '^x-oauth-scopes:' "$headers" | head -n1 | tr -d '\r' || true)"
+          if [[ "$scopes" != *"public_repo"* && "$scopes" != *"repo"* ]]; then
+            echo "::error::The secret's authenticated token does not report public_repo/repo scope. Replace the secret with the classic PAT that has public_repo selected."
+            exit 1
+          fi
+          echo "GitHub API authenticated the expected owner with repository scope (HTTP 200)."
           target="https://github.com/${GITHUB_REPOSITORY}.wiki.git"
+          # Diagnose the anonymous Wiki smart-Git endpoint without exposing credentials.
+          git_http_code="$(curl --silent --location --output /dev/null --write-out '%{http_code}' \
+            "${target}/info/refs?service=git-upload-pack")"
+          echo "Wiki Git read endpoint status (unauthenticated): HTTP ${git_http_code}"
           export GIT_TERMINAL_PROMPT=0
           # Use an in-memory Git HTTP Basic auth header. Never embed PAT in the URL,
           # repository config, scripts, output or commits. The header applies only

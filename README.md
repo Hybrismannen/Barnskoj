@@ -2,6 +2,22 @@
 
 **Lek, skapa, klura och upptäck – för barn, unga och vuxna.**
 
+
+## Börja här — hitta arbete, beslut och hinder
+
+**<a href="docs/director/START_HERE.md">Öppna Barnskojs arbetsyta för ansvarig och redaktör</a>** — en uppgiftsstyrd ingång med **Översikt · Arbete · Beslut · Risker · System · Evidens**, anpassad från FFOS Director Experience till Barnskojs egna källor.
+
+| Jag vill… | Börja med |
+| --- | --- |
+| Se vad som ska göras | [Arbete och källägare](docs/director/START_HERE.md#1-arbete--vad-är-nästa-faktiska-uppgift) |
+| Förstå vad som behöver beslutas | [Beslutsgränser](docs/director/START_HERE.md#2-beslut--vad-behöver-en-människa-avgöra) |
+| Hitta blockerande villkor | [Risker och hinder](docs/director/START_HERE.md#3-risker-och-hinder--vad-stoppar-utvecklingen) |
+| Se vad som faktiskt fungerar | [Systemstatus](docs/director/START_HERE.md#4-system--vad-kan-användas-nu) |
+| Kontrollera belägg och granskningsresultat | [Evidens och CI](docs/director/START_HERE.md#5-evidens--vad-kan-kontrolleras) |
+
+**Källnära status:** kör `python scripts/director_status.py` (eller `--json`) för en läsande sammanställning från `discovery/metrics.json` och `devops/PRE_WP_STATUS.json`. Detta är **inte en live-dashboard eller en publiceringsfunktion**. Barnskojs förgrind är fortfarande **BLOCKED** tills dess egna krav uppfylls.
+
+
 Barnskoj är under uppbyggnad som ett generationsöverskridande kultur-, originalmotiv- och aktivitetsbibliotek. **Ingen färdig utskrivbar aktivitet har publicerats ännu.** Underlagen ska bli prick-till-prick, målarbilder, mandala, kreativt spel och nostalgiska vuxenböcker.
 
 ## Tre arbetslager

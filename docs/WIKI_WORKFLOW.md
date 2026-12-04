@@ -12,7 +12,7 @@ GitHub Wiki är ett **separat Git-repository** (`Hybrismannen/Barnskoj.wiki.git`
 ## Enda initialiseringssteget som kan kräva manuell användaråtgärd
 Enligt [GitHubs dokumentation](https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages) måste **den första Wiki-sidan skapas i Wiki-fliken innan Wiki Git kan klonas**. Om det saknas: gå till [Wiki-fliken](https://github.com/Hybrismannen/Barnskoj/wiki) och skapa en första sida `Home`.
 
-Om automatisk token inte har behörighet att skriva Wiki: ange en repo-/Wiki-skrivbehörig token i repository secret **`BARNSKOJ_WIKI_TOKEN`**. Dela aldrig token i ett issue, chatmeddelande eller kodfil. GitHub Actions-loggen anger uttryckligen varför publicering misslyckas.
+Wiki-publiceringen använder nu GitHub Actions **inbyggda kortlivade `github.token`**, uttryckligen deklarerad med `contents: write` för detta repository. Ingen personlig access token eller `BARNSKOJ_WIKI_TOKEN` behövs. Git-autentisering sker genom tillfällig HTTP-konfiguration i körningen, aldrig genom att lagra token i fjärr-URL, Git-konfiguration eller dokument. Den tidigare separata PAT-lösningen fungerade mot GitHub-API men nekades av Wiki-Git (HTTP 401); repository-token verifierades mot Wiki-Git och publicerade därefter sidorna i [körning #18](https://github.com/Hybrismannen/Barnskoj/actions/runs/47247375329).
 
 ## Endast en publicerad Wiki, inga manuella dubbletter
 - `wiki-src/` är versionerad källa, GitHub Wiki är publicerad läsvy.
@@ -24,3 +24,6 @@ Om automatisk token inte har behörighet att skriva Wiki: ange en repo-/Wiki-skr
 
 ## Dynamiska källor och copyright
 [Källnätverk för tio franchiseområden](../sourcing/wiki_sources.csv) bevakas med metadata och gransknings-PR. [Bildindex för 526 mål](../wiki-src/Bildindex.md) och [rättighetsmatris](../wiki-src/Rattighetsmatris.md) uppdateras med `python scripts/build_wiki.py`. Inget uppdateringsflöde tillåts publicera en identifierbar skyddad figur utan rättighetsklarering. [Rättighetskontrakt](../rights/README.md).
+
+## WP04: verifierad publicering
+Workflow [#18](https://github.com/Hybrismannen/Barnskoj/actions/runs/47247375329) publicerade GitHub Wiki och jämförde lokalt Git-HEAD med självständigt avläst remote-HEAD: `9fcbd0d3aacd5aea901367bed3d94ddb811a3144`. Källrevision: `34a4318ce914dee8c18743affc6cba7b8dc5e0a8`. Kör `wiki-publish.yml` via `workflow_dispatch` eller Wiki-källändring på `main` för framtida synkroniseringar. Kontrollera alltid `WIKI_REMOTE_VERIFIED_SHA` i loggen och registrera relevant ny attest i `devops/WIKI_PUBLICATION.json` efter faktisk fjärrverifiering. Wiki-godkännande påverkar inte den separata förgrinden för 526 bildproveniensposter.

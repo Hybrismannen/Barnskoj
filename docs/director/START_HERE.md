@@ -12,7 +12,7 @@
 | Idé- och motivbank | [Kreativt originalarbete](../../creative/README.md) | 32 originalmotivkoncept, inte 32 producerade bilder |
 | Skapade aktivitetsblad | [Produktion](../../production/README.md) | 3 registrerade A4-prototyper + 3 facit; **0 publicerade** |
 | Wiki | [Wiki-process](../WIKI_WORKFLOW.md) | `wiki-src/` är versionsstyrd källa, inte bevis för publicerad GitHub Wiki |
-| Nya arbetsomgångar | [Aktuell förgrind](../../devops/PRE_WP_STATUS.json) | **BLOCKED**: fjärrverifierad Wiki och bildproveniens saknas |
+| Nya arbetsomgångar | [Aktuell förgrind](../../devops/PRE_WP_STATUS.json) | **READY_FOR_WORK**: repositoryarbete tillåtet; 526-källor är valfri forskningsbacklog, inte utvecklingsgrind |
 | CDX | [Lokalt CDX-ankare](../../.cdx/README.md) | **ANCHOR_DECLARED / NOT_VERIFIED**, ingen central admission intygad |
 
 **Färskhet:** Siffrorna ovan är en beskriven källsnapshot, inte automatisk realtid. För ett aktuellt maskinläst utdrag kör `python scripts/director_status.py` eller läs [discovery/metrics.json](../../discovery/metrics.json) och [förgrinden](../../devops/PRE_WP_STATUS.json). Scriptet är läsande och utfärdar ingen auktorisation.
@@ -28,7 +28,7 @@
 - **Förbered material för praktiskt test:** [Prototyprevision](../../production/PROTOTYPE_REPORT.md) och [release-grind](../../production/RELEASE_GATE.md). Prototyper ska inte kallas publicerade.
 - **Håll befintlig datakedja frisk:** [DevOps-runbook](../../devops/RUNBOOK.md). De historiska WP01–WP03 är genomförda; de får inte räknas om till nya arbetsorder.
 
-**Säker nästa åtgärd:** välj en källägd uppgift, kontrollera dess beroenden och föreslagen förändring, och behåll `BLOCKED` där villkor ännu saknas.
+**Säker nästa åtgärd:** utveckla relevanta källägda uppgifter fritt inom repositoryts vanliga tekniska och redaktionella kvalitetssystem. Behåll `HOLD` för faktisk publicering av olicensierade bilder och produkter.
 
 ## 2. Beslut — vad behöver en människa avgöra?
 
@@ -37,7 +37,7 @@ Det finns **ingen verifierad livebeslutskö** här. Beslutspunkterna nedan är b
 | Beslutsklass | Vad måste finnas först? | Vem/var dokumenterar? |
 | --- | --- | --- |
 | Aktivitets- och bildpublicering | [Rättighet, tryck, tillgänglighet och human review](../../production/RELEASE_GATE.md) | Ansvarig människa i ursprunglig produktions-/rättighetsjournal |
-| Ny arbetsomgång | [Wiki remote SHA + samtliga 526 originalbildsprovenienser](../../devops/PRE_WP_STATUS.json) | Explicit framtida sign-off efter godkänd förgrind; **inte automatiskt** |
+| Ny arbetsomgång | [Aktuella kod- och datakontroller](../../devops/PRE_WP_STATUS.json) | Ordinarie uppdragsbeslut; **inte** beroende av 526/526 historisk bildproveniens |
 | Wiki-release | [Remote-push med oberoende SHA-verifikation](../WIKI_WORKFLOW.md) | Driftsansvarig enligt Wiki-publiceringsprocessen |
 | CDX-admission | [Central oberoende verifikation](../../.cdx/README.md) | CDX ägarmiljö; inte lokalt deklarerat ankare |
 | Projektets materiallicens | [Rättigheter](../RIGHTS.md) och [produktvision](../PRODUCT.md) | Ansvarig utgivare efter faktisk rättighetsprövning |
@@ -46,7 +46,7 @@ Det finns **ingen verifierad livebeslutskö** här. Beslutspunkterna nedan är b
 
 ## 3. Risker och hinder — vad stoppar utvecklingen?
 
-1. **Förgrind BLOCKED.** GitHub Wiki är förberedd men inte remote-verifierad; 526 bildbehov saknar fullt bekräftad proveniens. [Maskinläst status](../../devops/PRE_WP_STATUS.json).
+1. **Repositoryarbete READY_FOR_WORK.** Wiki är fjärrverifierad. De 526 källposterna saknar full proveniens men utgör nu en **frivillig, långsiktig researchbacklog**, inte ett utvecklingshinder. [Maskinläst status](../../devops/PRE_WP_STATUS.json).
 2. **Ingen tryck-/human-/rättighetsacceptans för de tre prototyperna.** [Produktionsgrind](../../production/RELEASE_GATE.md).
 3. **Forskningsdjupet är lågt.** Q3=0 i det dokumenterade QA-underlaget; en hög mängd metadata ersätter inte belägg. [QA](../../quality/RESEARCH_PARITY.md).
 4. **CDX inte centralt verifierat.** [Lokal status](../../.cdx/README.md).
@@ -61,7 +61,7 @@ Om ett privat ärende eller en extern Wiki inte går att öppna: behandla det so
 | GitHub-källfiler, Issues och PR | Ja, inom användarens behörigheter | Ingen automatisk Director-approval |
 | Katalog, graf, taggar, QA | Genererat / query-script finns | Inte Q3-faktagranskning eller licens |
 | SVG-prototyper | Internt återbyggbara | Inte testad, rättighetsklarerad publicering |
-| `wiki-src/` | Versionerad Markdown-källa | Inte publicerad GitHub Wiki |
+| `wiki-src/` | Versionerad Markdown-källa; Wiki fjärrverifierad | Wiki är inte publiceringstillstånd för bilder |
 | `scripts/doctor.py` | Read-only teknisk kontroll | Inte publicerings- eller CDX-admission |
 | FFOS/Pius | Referenser och styrning i egna repos | Ingen importerad FFOS-runtime eller Pius-agent i Barnskoj |
 

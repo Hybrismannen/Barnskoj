@@ -20,10 +20,10 @@ Wiki-publiceringen använder nu GitHub Actions **inbyggda kortlivade `github.tok
 - Ändra inte de genererade Wiki-indexen för hand.
 - Om Wiki-commit saknas är publikationsstatus **NOT_VERIFIED**, inte godkänd.
 
-**Wiki och originalbilder är nu en separat förgrind till kommande WP, inte en retroaktiv ändring av historiska WP01–WP03.**
+**Styrningsändring 2026-12-04:** Wiki-publicering och historiska originalbildskällor är separata kvalitets- och dokumentationsspår, **inte** ett generellt krav för nytt arbete i repositoryt eller dess innehåll.
 
 ## Dynamiska källor och copyright
 [Källnätverk för tio franchiseområden](../sourcing/wiki_sources.csv) bevakas med metadata och gransknings-PR. [Bildindex för 526 mål](../wiki-src/Bildindex.md) och [rättighetsmatris](../wiki-src/Rattighetsmatris.md) uppdateras med `python scripts/build_wiki.py`. Inget uppdateringsflöde tillåts publicera en identifierbar skyddad figur utan rättighetsklarering. [Rättighetskontrakt](../rights/README.md).
 
 ## WP04: verifierad publicering
-Workflow [#18](https://github.com/Hybrismannen/Barnskoj/actions/runs/47247375329) publicerade GitHub Wiki och jämförde lokalt Git-HEAD med självständigt avläst remote-HEAD: `9fcbd0d3aacd5aea901367bed3d94ddb811a3144`. Källrevision: `34a4318ce914dee8c18743affc6cba7b8dc5e0a8`. Kör `wiki-publish.yml` via `workflow_dispatch` eller Wiki-källändring på `main` för framtida synkroniseringar. Kontrollera alltid `WIKI_REMOTE_VERIFIED_SHA` i loggen och registrera relevant ny attest i `devops/WIKI_PUBLICATION.json` efter faktisk fjärrverifiering. Wiki-godkännande påverkar inte den separata förgrinden för 526 bildproveniensposter.
+Workflow [#18](https://github.com/Hybrismannen/Barnskoj/actions/runs/47247375329) publicerade GitHub Wiki och jämförde lokalt Git-HEAD med självständigt avläst remote-HEAD: `9fcbd0d3aacd5aea901367bed3d94ddb811a3144`. Källrevision: `34a4318ce914dee8c18743affc6cba7b8dc5e0a8`. Kör `wiki-publish.yml` via `workflow_dispatch` eller Wiki-källändring på `main` för framtida synkroniseringar. Kontrollera alltid `WIKI_REMOTE_VERIFIED_SHA` i loggen och registrera relevant ny attest i `devops/WIKI_PUBLICATION.json` efter faktisk fjärrverifiering. Wiki-godkännande påverkar inte rättighets- eller publiceringsgrinden för faktiskt använda bilder; 526-målsproveniensen är ett frivilligt, successivt forskningsarbete.

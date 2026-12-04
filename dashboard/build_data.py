@@ -79,8 +79,8 @@ def build(existing):
         raise ValueError("prototypes mismatch metrics")
     if len([o for o in objects if o["type"]=="original_motif_concept"])!=metrics["original_motif_concepts"]:
         raise ValueError("motif count mismatches metrics")
-    if gate["readiness"]=="READY" and (not gate["wiki_remote_publication_verified"] or gate["original_images_confirmed"]<gate["original_image_requirements"]):
-        raise ValueError("false READY")
+    if gate["readiness"]=="READY_FOR_WORK" and not gate.get("work_on_repository_permitted"):
+        raise ValueError("false READY_FOR_WORK: no work permission")
     return {"schema":"barnskoj.dashboard/v1",
         "source_revision":existing["source_revision"],
         "snapshot_date":existing["snapshot_date"],

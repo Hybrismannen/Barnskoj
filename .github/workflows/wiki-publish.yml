@@ -71,19 +71,13 @@ jobs:
             "${target}/info/refs?service=git-upload-pack")"
           echo "Wiki Git read endpoint status (unauthenticated): HTTP ${git_http_code}"
           export GIT_TERMINAL_PROMPT=0
-          # Use an in-memory Git HTTP Basic auth header. Never embed PAT in the URL,
-          # repository config, scripts, output or commits. The header applies only
-          # to this job's subprocesses.
-          basic="$(printf 'x-access-token:%s' "$WIKI_TOKEN" | base64 -w0)"
-          unset WIKI_TOKEN
-          export GIT_CONFIG_COUNT=1
-          export GIT_CONFIG_KEY_0='http.https://github.com/.extraheader'
-          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $basic"
-          unset basic
+          # An initialized public Wiki must support anonymous read. Validate this
+          # independently of the PAT so a read-URL fault cannot mimic token failure.
           if ! git ls-remote "$target" HEAD >/dev/null; then
-            echo "::error::Unable to authenticate to Wiki Git. Check Wiki initialization and BARNSKOJ_WIKI_TOKEN authorization."
+            echo "::error::Public Wiki Git read failed without credentials. Verify the 'Clone this wiki locally' URL in the Wiki tab and Wiki availability."
             exit 1
           fi
+          echo "Public Wiki Git remote read verified."
           git clone --quiet "$target" "$RUNNER_TEMP/barnskoj-wiki"
           for f in wiki-src/*.md; do
             cp "$f" "$RUNNER_TEMP/barnskoj-wiki/$(basename "$f")"
@@ -92,12 +86,20 @@ jobs:
           git config user.name "barnskoj-wiki-bot"
           git config user.email "actions@users.noreply.github.com"
           git add -- '*.md'
+          # Only the write operation uses the dedicated PAT. Header is ephemeral,
+          # never stored in the cloned Wiki remote or printed to action logs.
+          basic="$(printf 'x-access-token:%s' "$WIKI_TOKEN" | base64 -w0)"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0='http.https://github.com/.extraheader'
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $basic"
+          unset basic
           if git diff --cached --quiet; then
             echo "Wiki already synchronized."
           else
             git commit -m "Sync Wiki pages from Barnskoj main" >/dev/null
             git push origin HEAD
           fi
+          unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
           expected="$(git rev-parse HEAD)"
           observed="$(git ls-remote "$target" HEAD | cut -f1)"
           if [[ "$expected" != "$observed" ]]; then

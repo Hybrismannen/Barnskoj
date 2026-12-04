@@ -8,7 +8,7 @@
 - Current canonical original-image provenance: **0 / 526**. Wiki remote verified.
 - Per-target missing-data inventory: [provenance_acceptance_queue.csv](../sourcing/provenance_acceptance_queue.csv).
 - 526 official/candidate research targets: [provenance_research_manifest.csv](../sourcing/provenance_research_manifest.csv).
-- 993 Wikimedia Commons file search hits were retrieved across 12 Actions batches. They are **candidates, not confirmed originals**. Their separate run artifacts expire 30 days after 2026-12-04; source log at [WP05 research report](../devops/WP05_COMMONS_DISCOVERY_2026-12-04.md).
+- 993 Wikimedia Commons file search hits were retrieved across 12 Actions batches. They are **candidates, not confirmed originals**. All 12 artifacts were archived durably in [commons_candidate_registry.csv](../sourcing/commons_candidate_registry.csv), preserving individual source-run IDs, links, metadata and NO/NO/NO identity/provenance/rights markers. [Archive summary](../sourcing/commons_candidate_summary.json) records 526 targets, 993 leads, 28 no-hits, 19 filename-identified non-images and 30 possible derivatives. Original 30-day run artifacts are no longer the sole evidence copy; source log at [WP05 research report](../devops/WP05_COMMONS_DISCOVERY_2026-12-04.md).
 - Specific institutional object/design leads: [provenance_primary_object_leads.csv](../sourcing/provenance_primary_object_leads.csv). Object identity is not photograph identity.
 
 ## What must be established for each image

@@ -38,3 +38,7 @@ För att godkänna nästa iteration krävs explicit `python scripts/check_wp_pre
 
 ### WP06 – körbar revisionskontroll
 Kör `python scripts/production_preflight.py` lokalt eller starta `wp06-production-preflight.yml` manuellt från Actions på `main`. Arbetsflödet skriver ett JSON-artefakt och en sammanfattning, men ändrar inga kanoniska källposter. `--require-ready` ska ge exit 2 när bilder saknar verifierad proveniens och exit 0 enbart när de externa förutsättningarna är uppfyllda. Båda fallen får endast avse mänsklig WP-prövning – aldrig automatisk release. Artefaktens retention är 30 dagar och relevant rapport bör arkiveras som evidens vid beslut.
+
+## BDH-WX-WP02 — särskilt avgränsad infrastrukturtillämpning (2026-12-04)
+
+Director har godkänt att **endast källbaserad, läsande dashboardutveckling** inom BDH-WX-WP02 genomförs som infrastrukturarbete före den ordinarie innehålls-WP-grinden. [Exakt beslut och begränsningar](../docs/director/BDH-WP02-INFRASTRUCTURE-EXCEPTION-2026-12-04.md). Detta tillstånd **ändrar inte** `devops/PRE_WP_STATUS.json`, `--require-ready`, 526 bildkrav, Wiki-kravet eller begränsningar för materialproduktion och publikation. Read-only dashboard är inte en content-WP och ingen publicerings-/licensrätt.

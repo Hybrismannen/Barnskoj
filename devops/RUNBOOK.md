@@ -31,3 +31,7 @@ Redigera [prototype_specs.json](../production/prototype_specs.json), kör `pytho
 Redigera [wiki_sources.csv](../sourcing/wiki_sources.csv), [bildkravsregistret](../images/requirements.csv) och [staged-bildkraven](../images/staged_requirements.csv) när en verklig källa har hittats. Kontrollera alltid upphov, originalfil, avsedd licens och underliggande figurrätt. Kör `python scripts/build_rights.py`, `python scripts/build_wiki.py`, `python scripts/check_wp_prerequisites.py`, sedan `python scripts/doctor.py`.
 
 För att godkänna nästa iteration krävs explicit `python scripts/check_wp_prerequisites.py --require-ready`; för närvarande returnerar den **BLOCKED**. Wiki-publishing styrs av [Wiki-runbook](../docs/WIKI_WORKFLOW.md). Källbevakningen ger PR för mänsklig granskning och har ännu inte ersatt någon kanonisk uppgift automatiskt.
+
+## BDH-WX-WP02 — särskilt avgränsad infrastrukturtillämpning (2026-12-04)
+
+Director har godkänt att **endast källbaserad, läsande dashboardutveckling** inom BDH-WX-WP02 genomförs som infrastrukturarbete före den ordinarie innehålls-WP-grinden. [Exakt beslut och begränsningar](../docs/director/BDH-WP02-INFRASTRUCTURE-EXCEPTION-2026-12-04.md). Detta tillstånd **ändrar inte** `devops/PRE_WP_STATUS.json`, `--require-ready`, 526 bildkrav, Wiki-kravet eller begränsningar för materialproduktion och publikation. Read-only dashboard är inte en content-WP och ingen publicerings-/licensrätt.

@@ -9,6 +9,15 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "audit_image_provenance.py"
 
 class ProvenanceAuditTests(unittest.TestCase):
+    def test_manifest_tracks_each_image_requirement_without_approval(self):
+        p = subprocess.run([sys.executable,str(ROOT / "scripts" / "build_provenance_manifest.py"),"--check"],
+                           cwd=ROOT,capture_output=True,text=True)
+        self.assertEqual(p.returncode,0,p.stderr+p.stdout)
+        m=json.loads(p.stdout)["metrics"]
+        self.assertEqual(m["targets"],526)
+        self.assertEqual(m["unique_targets"],526)
+        self.assertEqual(m["unapproved"],526)
+
     def test_primary_source_leads_do_not_grant_rights(self):
         p = subprocess.run([sys.executable, str(ROOT / "scripts" / "validate_provenance_leads.py")],
                            cwd=ROOT, capture_output=True, text=True)

@@ -16,8 +16,9 @@
 - The canonical pre-WP gate remains 0/526 confirmed original-image provenance, with 517 `MISSING`, 9 `SOURCE_CANDIDATE`.
 - Do not use any candidate file in a commercial design without the separate item-level rights decision.
 
-## WP06 — Production review: read-only implementation
-- [PR #4](https://github.com/Hybrismannen/Barnskoj/pull/4) provides `scripts/production_preflight.py`, contract tests and the `devops/RUNBOOK.md` usage guide.
+## WP06 — Production review: implemented and verified on main
+- [PR #4](https://github.com/Hybrismannen/Barnskoj/pull/4) was merged to `main` and provides `scripts/production_preflight.py`, contract tests and the `devops/RUNBOOK.md` usage guide.
+- [WP06 on-main run #3](https://github.com/Hybrismannen/Barnskoj/actions/runs/47256015927) SUCCESS, with downloadable JSON evidence. Report: Wiki=true, images=0/526, activities missing human reviews=3/3, recorded rights decisions=0, canonical gate=BLOCKED, strict mode exit=2 (expected), publication granted=NO.
 - `production_preflight.py` recomputes canonical upstream preconditions and inspects all prototype activities for four human review gates (rights, print, accessibility, human release review).
 - The `--require-ready` strict mode returns exit 2 while the 526 provenance records remain unverified, independently of the already verified Wiki.
 - The report must always keep `activity_publication_approved=false` and `central_CDX_admission_verified_by_this_script=false`.
@@ -29,4 +30,4 @@
 3. Rebuild and validate the derived status with `scripts/check_wp_prerequisites.py` and `scripts/doctor.py`; verify the preflight strict exit code.
 4. Only after the verified source evidence and separate human decisions can a new WP or an activity be considered for approval.
 
-**Production state:** HOLD. No publication or commercial licence implied by successfully running WP06 or CI.
+**WP06 DevOps implementation:** COMPLETE; **production state:** HOLD. No publication or commercial licence implied by successfully running WP06 or CI.

@@ -1,30 +1,32 @@
-# WP04–WP06 parallel DevOps execution checkpoint
+# WP04–WP06 — DevOps execution checkpoint
 
-**Execution scope:** Parallel pre-gate maintenance; no new WP admission or publishing authorization.
+**Updated:** 2026-12-04
+**Scope:** Repository maintenance and read-only preflight verification. This document confers no licence, production authorization or admission of new WPs.
 
-## WP04 — Wiki publication
-- `ops/wp04-wiki-verify` / [PR #2](https://github.com/Hybrismannen/Barnskoj/pull/2): more precise missing-token diagnosis, no silent fallback to the default GitHub token, remote Git SHA validation and workflow summary.
-- [2026-12-04 diagnostic](https://github.com/Hybrismannen/Barnskoj/actions/runs/47236810041): **FAIL** before Wiki clone; workflow reports `BARNSKOJ_WIKI_TOKEN is missing`.
-- **External dependency:** repository owner must provide a valid Wiki Git write credential as the `BARNSKOJ_WIKI_TOKEN` GitHub Actions secret. No secret is to be inserted into source control, PRs or chat.
-- **Release status:** `BLOCKED_AUTH`; remote Wiki commit SHA not attested.
+## WP04 — Wiki publication: completed
+- [PR #2](https://github.com/Hybrismannen/Barnskoj/pull/2) is merged to `main`.
+- Wiki pages were published and Git remote commit independently compared in [successful run #18](https://github.com/Hybrismannen/Barnskoj/actions/runs/47247375329); source-of-truth attestation: `devops/WIKI_PUBLICATION.json`.
+- Verified Wiki remote SHA: `9fcbd0d3aacd5aea901367bed3d94ddb811a3144`.
+- The working publisher uses the repository-scoped GitHub Actions token with `contents: write`. No personal token is required.
 
-## WP05 — Individual image provenance
-- `ops/wp05-provenance-audit` / [PR #3](https://github.com/Hybrismannen/Barnskoj/pull/3): read-only per-image audit, deterministic 526-row research manifest, verified-source *lead* register with referential tests.
-- 485 cultural reference entities + 32 original concept requirements + 9 staged candidates = **526 targets**.
-- Official institutional records located for Sesame Street original puppets at the Smithsonian (Cookie Monster nmah_1449002, Oscar nmah_1182904, Bert nmah_1448973, Ernie nmah_1448974, Grover nmah_1444763); Jim Henson Company archives document early Michael Frith Fraggle design work. These are exact object/design-source **leads**, not proofs of rights to reproduce a particular photograph/illustration.
-- Source records are deliberately left as `SOURCE_LEAD_ONLY`/`HOLD` until a specifically identified file, photographer/artist, archive ID and rights are independently examined.
-- **Release status:** the canonical image gate remains **0/526 provenance complete** until verified records are promoted by evidence and `scripts/check_wp_prerequisites.py --require-ready` passes.
+## WP05 — Research-source discovery: completed, provenance HOLD
+- [PR #3](https://github.com/Hybrismannen/Barnskoj/pull/3) merged the 526-target research manifest, source leads, audit tools, and batch candidate discovery workflow.
+- On 2026-12-04, 12 GitHub Actions searches covered 526/526 targets and produced 993 **unverified** Wikimedia Commons file candidates; 28 targets had no Commons search hit. See `devops/WP05_COMMONS_DISCOVERY_2026-12-04.md` and per-run retained artifacts.
+- Candidate matches, institutionally sourced leads, licence strings and images are **not** per-target confirmation of the correct original, photographer, institution or reproduction rights.
+- The canonical pre-WP gate remains 0/526 confirmed original-image provenance, with 517 `MISSING`, 9 `SOURCE_CANDIDATE`.
+- Do not use any candidate file in a commercial design without the separate item-level rights decision.
 
-## WP06 — Production review
-- `ops/wp06-release-preflight` / [PR #4](https://github.com/Hybrismannen/Barnskoj/pull/4): preflight diagnostics, tests and instructions.
-- All three PRs remain **Draft**. `main` is not overwritten or marked ready.
-- Automated integrity checks are distinct from source truth, Wiki-remote SHA attestation, per-image rights and human production approval.
-- **Release status:** `BLOCKED`, both upstream prerequisites pending; no commercial licence or public activity release inferred.
+## WP06 — Production review: read-only implementation
+- [PR #4](https://github.com/Hybrismannen/Barnskoj/pull/4) provides `scripts/production_preflight.py`, contract tests and the `devops/RUNBOOK.md` usage guide.
+- `production_preflight.py` recomputes canonical upstream preconditions and inspects all prototype activities for four human review gates (rights, print, accessibility, human release review).
+- The `--require-ready` strict mode returns exit 2 while the 526 provenance records remain unverified, independently of the already verified Wiki.
+- The report must always keep `activity_publication_approved=false` and `central_CDX_admission_verified_by_this_script=false`.
+- A `READY_FOR_HUMAN_WP_REVIEW` result, if reached after independent image provenance confirmation, is **only eligibility for a human review** and never constitutes publication permission.
 
-## Strict next acceptance
-1. Add Wiki write secret privately via GitHub Settings → Secrets and variables → Actions.
-2. Run `wiki-publish.yml`, observe successful remote SHA, independently attest in `devops/WIKI_PUBLICATION.json`.
-3. Individually investigate and confirm original-image provenance in all 526 canonical image records; regenerate rights/Wiki/readiness derived views, run `scripts/doctor.py`.
-4. Only after external evidence and `--require-ready` passes request human WP approval. Copyright and activity publishing still require separate documented decisions.
+## Next acceptance
+1. Keep permanent source leads and candidate research separate from canonical confirmed-provenance rows.
+2. Independently document per-original image, creator, archive reference, actual file identity, and any restrictions.
+3. Rebuild and validate the derived status with `scripts/check_wp_prerequisites.py` and `scripts/doctor.py`; verify the preflight strict exit code.
+4. Only after the verified source evidence and separate human decisions can a new WP or an activity be considered for approval.
 
-**Integrity rule:** neither a sourced URL nor passing CI is an image licence or a valid remote publication attestation.
+**Production state:** HOLD. No publication or commercial licence implied by successfully running WP06 or CI.

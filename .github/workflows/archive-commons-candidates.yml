@@ -1,0 +1,52 @@
+name: Barnskoj archive 526-target Commons research artifacts
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive-candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch all 12 previous read-only source evidence artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in 47248904881 47249012328 47249012716 47249012753 47249182314 47249182435 47249182561 47249329065 47249329435 47249329822 47249480480 47249480623; do
+            mkdir -p "artifacts/source/$id"
+            gh run download "$id" --repo "$GITHUB_REPOSITORY" --name "commons-candidates-$id" --dir "artifacts/source/$id"
+          done
+      - name: Consolidate and verify all candidates (no auto-approvals)
+        run: |
+          python scripts/archive_commons_candidates.py --artifact-root artifacts/source
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          x=json.loads(Path("sourcing/commons_candidate_summary.json").read_text())
+          assert x["targets_total"]==526 and x["candidate_rows"]==993
+          assert x["verified_originals"]==0 and x["licensed_images"]==0
+          print("Archival input coverage checked:", x["targets_total"], "targets")
+          PY
+      - name: Commit candidate archive to main (research metadata only)
+        run: |
+          set -euo pipefail
+          git config user.name "barnskoj-source-archive-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -- sourcing/commons_candidate_registry.csv sourcing/commons_candidate_summary.json
+          if git diff --cached --quiet; then
+            echo "Candidate research archive unchanged."
+          else
+            git commit -m "Archive 993 unverified Commons candidate records for 526 image targets"
+            git push
+          fi
+      - name: Report archive invariant
+        run: |
+          cat sourcing/commons_candidate_summary.json >> "$GITHUB_STEP_SUMMARY"

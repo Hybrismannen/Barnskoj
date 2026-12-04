@@ -19,8 +19,13 @@ try{
    assert.match(await page.locator("#gate-detail").innerText(),/0 \/ 526/);
    assert.equal(await page.locator(".record").count(),30);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth),false,"horizontal viewport overflow");
-   if(width<841)await page.locator("#menu").click();
+   if(width<841){
+    assert.equal(await page.locator("#sidebar").evaluate(el=>el.inert),true,"closed off-screen menu must not take keyboard focus");
+    await page.locator("#menu").click();
+    assert.equal(await page.locator("#sidebar").evaluate(el=>el.inert),false,"opened mobile menu must be keyboard accessible");
+   }
    await page.locator('[data-lane="research"]').click();
+   if(width<841)assert.equal(await page.locator("#sidebar").evaluate(el=>el.inert),true,"menu must become inert after navigation");
    assert.equal(await page.locator("#page-title").innerText(),"Research");
    await page.locator("#search").fill("Gobo");
    assert.match(await page.locator(".record").first().innerText(),/Gobo/);

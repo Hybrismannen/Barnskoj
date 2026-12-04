@@ -8,7 +8,7 @@ on:
       - '.github/workflows/wiki-publish.yml'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: barnskoj-wiki-publish
   cancel-in-progress: false
@@ -18,28 +18,32 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Ensure generated index pages are current
         run: python scripts/build_wiki.py --check
-      - name: Push all managed Markdown pages to GitHub Wiki
+      - name: Push and independently verify managed Wiki pages
         env:
-          WIKI_TOKEN: ${{ secrets.BARNSKOJ_WIKI_TOKEN || github.token }}
+          WIKI_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          # First Wiki page must be created once using GitHub's Wiki tab.
-          # A token that can write to the Wiki Git repository is required.
-          target="https://github.com/${GITHUB_REPOSITORY}.wiki.git"
           export GIT_TERMINAL_PROMPT=0
-          askpass="$(mktemp)"
-          printf '#!/bin/sh\ncase "$1" in *Username*) printf "x-access-token" ;; *Password*) printf "%s" "$WIKI_TOKEN" ;; esac\n' > "$askpass"
-          chmod 700 "$askpass"
-          export GIT_ASKPASS="$askpass"
-          trap 'rm -f "$askpass"' EXIT
+          target="https://github.com/${GITHUB_REPOSITORY}.wiki.git"
+          # The short-lived, repository-scoped GitHub Actions token supports Wiki
+          # smart-Git read and write; no separate classic PAT is required.
+          # Authenticate via ephemeral Git HTTP config, not remote URL or .git/config.
+          basic="$(printf 'x-access-token:%s' "$WIKI_TOKEN" | base64 -w0)"
+          unset WIKI_TOKEN
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0='http.https://github.com/.extraheader'
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $basic"
+          unset basic
           if ! git ls-remote "$target" HEAD >/dev/null; then
-            echo "::error::Wiki missing or not authorized. Open the GitHub Wiki tab, create the first Home page, then grant Wiki write permission to BARNSKOJ_WIKI_TOKEN."
+            echo "::error::Wiki Git read failed with repository-scoped Actions token."
             exit 1
           fi
           git clone --quiet "$target" "$RUNNER_TEMP/barnskoj-wiki"
@@ -51,16 +55,20 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add -- '*.md'
           if git diff --cached --quiet; then
-            echo "Wiki already synchronized."
+            echo "Wiki content already synchronized."
           else
-            git commit -m "Sync Wiki pages from Barnskoj main" >/dev/null
+            git commit -m "Sync Barnskoj Wiki from canonical wiki-src" >/dev/null
             git push origin HEAD
           fi
           expected="$(git rev-parse HEAD)"
           observed="$(git ls-remote "$target" HEAD | cut -f1)"
-          test "$expected" = "$observed" || {
-            echo "::error::Wiki remote SHA did not match published content"
+          if [[ -z "$observed" || "$expected" != "$observed" ]]; then
+            echo "::error::Wiki remote SHA did not match committed Wiki content."
             exit 1
-          }
-          echo "WIKI_REMOTE_VERIFIED_SHA=$observed" >> "$GITHUB_ENV"
-          echo "Wiki remote Git commit verified: $observed"
+          fi
+          echo "### Verified Barnskoj Wiki publication" >> "$GITHUB_STEP_SUMMARY"
+          echo "Wiki Git commit: ${observed}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Source branch: ${GITHUB_REF_NAME}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Source commit: ${GITHUB_SHA}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Separate attestation in devops/WIKI_PUBLICATION.json remains required." >> "$GITHUB_STEP_SUMMARY"
+          echo "WIKI_REMOTE_VERIFIED_SHA=${observed}"

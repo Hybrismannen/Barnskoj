@@ -1,4 +1,163 @@
 {
   "schema": "barnskoj.sourcewatch/v1",
-  "sources": {}
+  "sources": {
+    "WIK-DC-001": {
+      "fetch_status": "OBSERVED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z",
+      "last_observed_utc": "2026-11-30T15:28:20Z",
+      "version": "3790209"
+    },
+    "WIK-DC-002": {
+      "fetch_status": "OBSERVED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z",
+      "last_observed_utc": "2026-11-30T15:28:20Z",
+      "version": "\"3oxoerw7uf8osk\""
+    },
+    "WIK-DC-003": {
+      "fetch_status": "OBSERVED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z",
+      "last_observed_utc": "2026-11-30T15:28:20Z",
+      "version": "4005928"
+    },
+    "WIK-DC-004": {
+      "fetch_status": "OBSERVED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z",
+      "last_observed_utc": "2026-11-30T15:28:20Z",
+      "version": "W/\"59749ccad38f9a02b00cbd5ffc856daf\""
+    },
+    "WIK-DIS-001": {
+      "fetch_status": "OBSERVED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z",
+      "last_observed_utc": "2026-11-30T15:28:20Z",
+      "version": "6635591"
+    },
+    "WIK-GOT-001": {
+      "fetch_status": "OBSERVED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z",
+      "last_observed_utc": "2026-11-30T15:28:20Z",
+      "version": "746628"
+    },
+    "WIK-GOT-002": {
+      "fetch_status": "OBSERVED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z",
+      "last_observed_utc": "2026-11-30T15:28:20Z",
+      "version": "749182"
+    },
+    "WIK-GOT-003": {
+      "fetch_status": "ACCESS_BLOCKED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z"
+    },
+    "WIK-GOT-004": {
+      "fetch_status": "OBSERVED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z",
+      "last_observed_utc": "2026-11-30T15:28:20Z",
+      "version": "365638"
+    },
+    "WIK-GOT-005": {
+      "fetch_status": "ACCESS_BLOCKED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z"
+    },
+    "WIK-HP-001": {
+      "fetch_status": "OBSERVED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z",
+      "last_observed_utc": "2026-11-30T15:28:20Z",
+      "version": "2015137"
+    },
+    "WIK-HP-002": {
+      "fetch_status": "OBSERVED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z",
+      "last_observed_utc": "2026-11-30T15:28:20Z",
+      "version": "\"3e1f1j3h2r3po0\""
+    },
+    "WIK-LOTR-001": {
+      "fetch_status": "OBSERVED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z",
+      "last_observed_utc": "2026-11-30T15:28:20Z",
+      "version": "351785"
+    },
+    "WIK-LOTR-002": {
+      "fetch_status": "OBSERVED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z",
+      "last_observed_utc": "2026-11-30T15:28:20Z",
+      "version": "443893"
+    },
+    "WIK-LOTR-003": {
+      "fetch_status": "NO_STABLE_HEADER",
+      "last_attempt_utc": "2026-11-30T15:28:20Z"
+    },
+    "WIK-LOTR-004": {
+      "fetch_status": "NO_STABLE_HEADER",
+      "last_attempt_utc": "2026-11-30T15:28:20Z"
+    },
+    "WIK-LOTR-005": {
+      "fetch_status": "OBSERVED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z",
+      "last_observed_utc": "2026-11-30T15:28:20Z",
+      "version": "\"8936150a-4143-47e5-8ddf-d13ce2fdd3a7\""
+    },
+    "WIK-MAR-001": {
+      "fetch_status": "OBSERVED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z",
+      "last_observed_utc": "2026-11-30T15:28:20Z",
+      "version": "11344552"
+    },
+    "WIK-MAR-002": {
+      "fetch_status": "OBSERVED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z",
+      "last_observed_utc": "2026-11-30T15:28:20Z",
+      "version": "11285903"
+    },
+    "WIK-MAR-003": {
+      "fetch_status": "ACCESS_BLOCKED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z"
+    },
+    "WIK-MAR-004": {
+      "fetch_status": "OBSERVED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z",
+      "last_observed_utc": "2026-11-30T15:28:20Z",
+      "version": "Mon, 30 Nov 2026 15:28:23 GMT"
+    },
+    "WIK-MOO-001": {
+      "fetch_status": "OBSERVED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z",
+      "last_observed_utc": "2026-11-30T15:28:20Z",
+      "version": "W/\"sfr:computation:v2:0c58ca4576abc8f68829e23ec4a0a6a49017126ea473c48afdd9750b6c173e6b:12eb15dd081fef6a0bccaec78ca3d693\""
+    },
+    "WIK-POK-001": {
+      "fetch_status": "ACCESS_BLOCKED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z"
+    },
+    "WIK-POK-002": {
+      "fetch_status": "NO_STABLE_HEADER",
+      "last_attempt_utc": "2026-11-30T15:28:20Z"
+    },
+    "WIK-SES-001": {
+      "fetch_status": "NO_STABLE_HEADER",
+      "last_attempt_utc": "2026-11-30T15:28:20Z"
+    },
+    "WIK-SES-002": {
+      "fetch_status": "OBSERVED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z",
+      "last_observed_utc": "2026-11-30T15:28:20Z",
+      "version": "1883060"
+    },
+    "WIK-SES-003": {
+      "fetch_status": "OBSERVED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z",
+      "last_observed_utc": "2026-11-30T15:28:20Z",
+      "version": "1850262"
+    },
+    "WIK-SW-001": {
+      "fetch_status": "OBSERVED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z",
+      "last_observed_utc": "2026-11-30T15:28:20Z",
+      "version": "15866857"
+    },
+    "WIK-SW-002": {
+      "fetch_status": "OBSERVED",
+      "last_attempt_utc": "2026-11-30T15:28:20Z",
+      "last_observed_utc": "2026-11-30T15:28:20Z",
+      "version": "Mon, 30 Nov 2026 15:13:57 GMT"
+    }
+  }
 }

@@ -34,3 +34,7 @@ För att godkänna nästa iteration krävs explicit `python scripts/check_wp_pre
 
 ## WP06 – revisionsbar förproduktionskontroll
 `python scripts/production_preflight.py` visar aktuell Wiki-grind, bildproveniens, fyra human-reviewfält per aktivitet och antalet registrerade mänskliga rättighetsbeslut utan att skriva eller markera någon aktivitet som publicerad. `python scripts/production_preflight.py --require-ready` returnerar kod 2 tills Wiki och **alla** 526 proveniensposter har passerat `check_wp_prerequisites.py`. En grön förgrind ger endast `READY_FOR_HUMAN_WP_REVIEW`, inte tillstånd till produktutgivning eller CDX-admission. En människa måste fortfarande besluta om rättigheter, tryck, tillgänglighet och release per asset.
+
+
+### WP06 – körbar revisionskontroll
+Kör `python scripts/production_preflight.py` lokalt eller starta `wp06-production-preflight.yml` manuellt från Actions på `main`. Arbetsflödet skriver ett JSON-artefakt och en sammanfattning, men ändrar inga kanoniska källposter. `--require-ready` ska ge exit 2 när bilder saknar verifierad proveniens och exit 0 enbart när de externa förutsättningarna är uppfyllda. Båda fallen får endast avse mänsklig WP-prövning – aldrig automatisk release. Artefaktens retention är 30 dagar och relevant rapport bör arkiveras som evidens vid beslut.

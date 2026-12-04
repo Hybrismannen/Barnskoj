@@ -1,10 +1,10 @@
 {
-  "schema": "barnskoj.wiki/publication-v1",
+  "published": true,
+  "reason": "Eight managed Wiki pages synchronized; remote HEAD compared successfully with published local Wiki commit. Human production and licensing sign-offs remain separate.",
+  "remote_commit_sha": "9fcbd0d3aacd5aea901367bed3d94ddb811a3144",
   "remote_wiki_repo": "Hybrismannen/Barnskoj.wiki",
-  "published": false,
-  "remote_commit_sha": null,
-  "verified_at": null,
-  "verified_by": null,
-  "source_head_sha": null,
-  "reason": "Wiki remote commit not yet observed or independently attested; initial page and write permission may be required"
+  "schema": "barnskoj.wiki/publication-v1",
+  "source_head_sha": "34a4318ce914dee8c18743affc6cba7b8dc5e0a8",
+  "verified_at": "2026-12-04T01:54:18Z",
+  "verified_by": "GitHub Actions run 47247375329: Git remote-HEAD comparison; independently inspected via GitHub workflow logs"
 }

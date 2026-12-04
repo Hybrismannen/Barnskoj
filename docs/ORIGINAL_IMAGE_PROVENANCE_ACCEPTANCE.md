@@ -1,6 +1,6 @@
 # Barnskoj – WP07: Acceptance pathway for 526 image-provenance targets
 
-**Scope:** Technical/evidentiary preparation for qualified human approval. NOT approval of original-image provenance or commercial rights.
+**Policy update 2026-12-04:** De 526 målens fullständiga proveniens är ett långsiktigt forsknings- och kvalitetsspår, **inte** ett krav för att utveckla Barnskoj-repositoryt, forskning eller innehåll. Denna metod är tillämplig när ett specifikt original faktiskt behöver identifieras, återges, publiceras eller licensprövas. **Scope:** Voluntary evidence research and product-specific checks, not automatic publication rights.
 
 ## Current evidence baseline
 
@@ -11,7 +11,7 @@
 - 993 Wikimedia Commons file search hits were retrieved across 12 Actions batches. They are **candidates, not confirmed originals**. All 12 artifacts were archived durably in [commons_candidate_registry.csv](../sourcing/commons_candidate_registry.csv), preserving individual source-run IDs, links, metadata and NO/NO/NO identity/provenance/rights markers. [Archive summary](../sourcing/commons_candidate_summary.json) records 526 targets, 993 leads, 28 no-hits, 19 filename-identified non-images and 30 possible derivatives. Original 30-day run artifacts are no longer the sole evidence copy; source log at [WP05 research report](../devops/WP05_COMMONS_DISCOVERY_2026-12-04.md).
 - Specific institutional object/design leads: [provenance_primary_object_leads.csv](../sourcing/provenance_primary_object_leads.csv). Object identity is not photograph identity.
 
-## What must be established for each image
+## What must be established for an image selected for use or publication
 
 1. **Specific original file**: HTTPS item page and the exact chosen image file, not just a character homepage or a search hit.
 2. **Provenance**: credited photographer/artist, original object/edition, dated archive accession or catalog reference, and explanation of how the image matches the target.
@@ -24,10 +24,10 @@ For museum records, distinguish rights in the *physical original object*, the *m
 
 1. Work with [provenance_acceptance_queue.csv](../sourcing/provenance_acceptance_queue.csv): the `missing_evidence` field identifies gaps for each target; `official_lead_count` and `primary_lead_url` point to possible starting sources. Search results are not authoritative images.
 2. After an original source has been *actually examined*, create a new **evidence** record in [provenance_evidence_submissions.csv](../sourcing/provenance_evidence_submissions.csv). A record requires a unique `evidence_id`, canonical `target_id`, exact original file URL, source page, image creator, archive reference, identity evidence URL, human notes, a reviewer and **different** independent verifier with ISO timestamps. Only actual, performed examinations may use `YES` attestations.
-3. Run `python scripts/audit_provenance_evidence.py --require-coverage` and `python -m unittest discover -s tests -p test_wp07_evidence_acceptance.py -v`. The [WP07 Actions audit](../.github/workflows/wp07-evidence-audit.yml) runs the same checks. `--require-all-packages` exits **2** until 526 complete attested packages exist.
+3. Vid relevant bildgranskning, kör `python scripts/audit_provenance_evidence.py --require-coverage` and `python -m unittest discover -s tests -p test_wp07_evidence_acceptance.py -v`. The [WP07 Actions audit](../.github/workflows/wp07-evidence-audit.yml) runs the same checks. `--require-all-packages` är endast ett frivilligt **forskningsmått för full täckning**, inte en gate för arbete eller nytt innehåll.
 4. The validator's `evidence_packages_structurally_complete` is only a **review queue**, never a factual declaration that the original file/author or licence is authentic. An authorized reviewer must inspect files and the original source itself.
 5. Where justified, a separate reviewed PR updates `images/requirements.csv` or `images/staged_requirements.csv`, preserving stable IDs and exact verified `image_page_url`, `creator`, `source_archive_reference`, `identity_confirmation=CONFIRMED`, `source_examination=VERIFIED`, `image_status=SOURCE_CONFIRMED`. This is a **provenance statement only**: `rights_review=HOLD` and no image in the public repo until independently licensed.
-6. Re-run `scripts/validate_source_model.py`, `scripts/check_wp_prerequisites.py --check`, `scripts/audit_image_provenance.py --summary` and the read-only `scripts/production_preflight.py`. Do not bypass `--require-ready` or automatic rights gates.
+6. Kör kvalitetskontrollerna efter relevanta källändringar. `--require-ready` gäller repositoryts arbetsberedskap och kräver **inte** 526/526; följ däremot alltid rättighets- och utgivningsgrindarna för faktiskt använda assets.
 
 ## Acceptance and non-acceptance
 
@@ -35,7 +35,7 @@ For museum records, distinguish rights in the *physical original object*, the *m
 - **Evidence package complete:** structure + named independent review; subject to actual verification of all assertions.
 - **SOURCE_CONFIRMED:** only after human evidence examination and matching the canonical record.
 - **APPROVED_FOR_DESIGN:** requires distinct rights/licence and product-use review, human authorization, and applicable publisher/franchise permissions.
-- **READY_FOR_HUMAN_WP_REVIEW:** only once existing pre-WP conditions pass; not release authority.
+- **READY_FOR_WORK:** arbetet i repositoryt kan fortsätta utan komplett biblioteksproveniens; publicering och försäljning är separata godkännanden.
 
 ## Initial research leads already inspected
 

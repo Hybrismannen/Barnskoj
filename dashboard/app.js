@@ -33,7 +33,8 @@ function select(id){state.id=id;renderResults();renderDetail();setRoute();}
 function laneChange(id){state.lane=id;state.query="";state.era="";state.grade="";state.page=0;$("search").value="";$("era").value="";$("grade").value="";const list=filtered();if(!list.find(o=>o.id===state.id))state.id=list[0]?.id||null;closeMenu();render();setRoute();}
 function modeChange(mode){state.mode=mode;renderDetail();setRoute();}
 function notify(s){$("toast").textContent=s;$("toast").hidden=false;clearTimeout(notify.timeout);notify.timeout=setTimeout(()=>$("toast").hidden=true,2500);}
-function closeMenu(){$("sidebar").classList.remove("open");$("scrim").hidden=true;$("menu").setAttribute("aria-expanded","false");$("menu").setAttribute("aria-label","Öppna meny");}
+function syncMenuAccessibility(){const closedOnMobile=window.matchMedia("(max-width: 840px)").matches&&!$("sidebar").classList.contains("open");$("sidebar").inert=closedOnMobile;}
+function closeMenu(){$("sidebar").classList.remove("open");$("scrim").hidden=true;$("menu").setAttribute("aria-expanded","false");$("menu").setAttribute("aria-label","Öppna meny");syncMenuAccessibility();}
 function renderNav(){
  $("navigation").innerHTML=lanes.map(l=>`<button type="button" data-lane="${l.id}" ${l.id===state.lane?'aria-current="page"':""}><span aria-hidden="true">${ICONS[l.id]}</span>${l.name}</button>`).join("");
  $("navigation").querySelectorAll("button").forEach(b=>b.onclick=()=>laneChange(b.dataset.lane));
@@ -124,7 +125,9 @@ async function start(){
   $("previous").onclick=()=>{state.page--;renderResults();};$("next").onclick=()=>{state.page++;renderResults();};
   document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>modeChange(b.dataset.mode));
   $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);notify("Vyadressen kopierad");}catch{notify("Kopiera adressen från webbläsarens adressfält");}};
-  $("menu").onclick=()=>{const open=!$("sidebar").classList.contains("open");$("sidebar").classList.toggle("open",open);$("scrim").hidden=!open;$("menu").setAttribute("aria-expanded",String(open));$("menu").setAttribute("aria-label",open?"Stäng meny":"Öppna meny");};
+  $("menu").onclick=()=>{const open=!$("sidebar").classList.contains("open");$("sidebar").classList.toggle("open",open);$("scrim").hidden=!open;$("menu").setAttribute("aria-expanded",String(open));$("menu").setAttribute("aria-label",open?"Stäng meny":"Öppna meny");syncMenuAccessibility();};
+  window.addEventListener("resize",syncMenuAccessibility);
+  syncMenuAccessibility();
   $("scrim").onclick=closeMenu;
   window.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
  }catch(err){

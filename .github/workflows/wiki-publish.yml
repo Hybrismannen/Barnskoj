@@ -40,6 +40,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Validate token via API without emitting its value or account details.
+          auth_code="$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            -H "Authorization: Bearer ${WIKI_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/user)"
+          if [[ "$auth_code" != "200" ]]; then
+            echo "::error::Wiki PAT failed GitHub API authentication (HTTP ${auth_code}). Regenerate a classic PAT, select public_repo, and replace BARNSKOJ_WIKI_TOKEN in Actions secrets."
+            exit 1
+          fi
+          echo "GitHub API authenticated token successfully (HTTP 200)."
           target="https://github.com/${GITHUB_REPOSITORY}.wiki.git"
           export GIT_TERMINAL_PROMPT=0
           askpass="$(mktemp)"

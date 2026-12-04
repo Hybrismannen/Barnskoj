@@ -2,6 +2,19 @@
 
 Barnskoj är ett arbetsnamn även för vuxna aktiviteter: lekfullt skapande för personer som växte upp under olika decennier. **Inte ett barnhäfte i vuxenförpackning** – varje bok ska ha ett konstnärligt hållbart bildspråk och passande svårighetsgrad.
 
+## Varumärkeslinje — Memo tu Memo – A Nostalgeresqua
+
+**Status:** Godkänd av ansvarig 2026-12-04 som Barnskojs återkommande varumärkeslinje för nostalgiska målarböcker för vuxna.
+
+- **Kanoniskt namn:** Memo tu Memo – A Nostalgeresqua
+- **Moderkoncept:** Memo tu Memo
+- **Konstnärlig seriebeteckning:** A Nostalgeresqua
+- **Omfattning:** Vuxenmålarböcker med kulturhistoriska motiv, populärkultur, animation, vardagsminnen, dekorativa mönster och nostalgiska illustrationer från olika epoker och delar av världen.
+- **Första föreslagna utgåva:** Across Borders — 1970–1999, med särskild tyngdpunkt på östblocket och närliggande kulturtraditioner.
+- **Titelprincip:** Det kanoniska namnet återkommer på omslag och i katalogmetadata; varje utgåva kan få en egen undertitel.
+- **Stavning:** Nostalgeresqua är ett avsiktligt nyskapat namn och ska inte normaliseras eller översättas.
+- **Avgränsning:** Varumärkeslinjen är inte Barnskojs nya övergripande namn och omfattar inte barnens aktivitetsböcker. Detta är ett internt varumärkesbeslut, inte en juridisk varumärkesregistrering eller rättighetsklarering. Befintliga produktions- och publiceringsgrindar kvarstår.
+
 ## Utgåvor
 - **Prick till prick**: komplexa konturer, ikoniska föremål och miljöer, nummerbanor och bildmysterier.
 - **Mandala & mönster**: fristående geometriska originalmönster med ett årtiondes färg-, form- och materialassociationer; trycks i svartvitt att färglägga.

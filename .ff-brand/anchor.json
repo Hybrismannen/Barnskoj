@@ -1,0 +1,44 @@
+{
+  "schema": "ff.bdh.anchor/v2",
+  "house_id": "FFC-BDH",
+  "governed_surface": {
+    "kind": "REPOSITORY",
+    "repository": "Hybrismannen/Barnskoj"
+  },
+  "authority_repository": "Motherpher/form-flode",
+  "authority_path": "09-brand/brand-design-house",
+  "authority_commit": "6efbaa388e495089723f40c8bac323e50005b75e",
+  "policy_version": "2.0.0",
+  "binding_mode": "PINNED_HOUSE_VERSION",
+  "binding_state": "DECLARED_NOT_RUNTIME_VERIFIED",
+  "scope": "NAMED_ROOMS_ONLY",
+  "inherit_gates": [
+    "BDH-HG-03",
+    "BDH-HG-04",
+    "BDH-HG-05",
+    "BDH-HG-06",
+    "BDH-HG-07",
+    "BDH-HG-08",
+    "BDH-HG-09"
+  ],
+  "local_enforcement_state": "NOT_VERIFIED",
+  "verification": {
+    "state": "ANCHOR_FILE_PRESENT_ONLY",
+    "ci_receipt": null,
+    "provider_runtime_receipt": null
+  },
+  "authority_boundary": "Does not replace .cdx/anchor.json, project/client brand, Pius/FFOS semantics or Director's publication authority.",
+  "adaptation_rule": "Only FF-authored / FF-branded graphical material uses the ten-colour hard gate; client-owned and independent branding is not recoloured by inheritance.",
+  "warning_missing_policy": "FF-BDH-ANCHOR-MISSING — GOVERNANCE NOT RESOLVED",
+  "tier": "T1",
+  "rooms": [
+    "BDH-R04",
+    "BDH-R05",
+    "BDH-R06",
+    "BDH-R07",
+    "BDH-R08",
+    "BDH-R09"
+  ],
+  "audit_reason": "Independent creative activities and original artwork identity",
+  "seo_applicability": "ONLY_IF_PUBLIC_INDEXABLE_WEB"
+}

@@ -115,7 +115,7 @@ async function start(){
   data=await response.json();
   if(data.schema!=="barnskoj.dashboard/v1"||!Array.isArray(data.objects)||data.read_only!==true||!/^\w{40}$/.test(data.source_revision)||data.gate.original_image_requirements!==526)throw Error("Ogiltigt eller inkonsekvent dashboard-underlag");
   $("freshness").textContent="Snapshot "+data.snapshot_date;
-  $("policy-link").href=urlFor("docs/director/BDH-WP02-INFRASTRUCTURE-EXCEPTION-2026-12-04.md");
+  $("policy-link").href="https://github.com/Hybrismannen/Barnskoj/pull/6";
   route();
   if(!data.objects.some(x=>x.id===state.id))state.id=data.objects[0]?.id||null;
   render();setRoute();

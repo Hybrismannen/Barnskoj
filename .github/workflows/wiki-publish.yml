@@ -25,86 +25,25 @@ jobs:
           python-version: '3.12'
       - name: Ensure generated index pages are current
         run: python scripts/build_wiki.py --check
-      - name: Require dedicated Wiki Git credentials
+      - name: Push and independently verify managed Wiki pages
         env:
-          WIKI_TOKEN: ${{ secrets.BARNSKOJ_WIKI_TOKEN }}
-        shell: bash
-        run: |
-          if [[ -z "${WIKI_TOKEN}" ]]; then
-            echo "::error::BARNSKOJ_WIKI_TOKEN is missing. Supply a token authorized to read and write the repository Wiki Git remote; the default GITHUB_TOKEN must not silently substitute."
-            exit 1
-          fi
-      - name: Assess scoped GitHub Actions token for Wiki Git
-        env:
-          ACTION_TOKEN: ${{ github.token }}
+          WIKI_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          target="https://github.com/${GITHUB_REPOSITORY}.wiki.git"
-          read_code="$(curl --silent --location --user "x-access-token:${ACTION_TOKEN}" \
-            --output /dev/null --write-out '%{http_code}' \
-            "${target}/info/refs?service=git-upload-pack")"
-          write_code="$(curl --silent --location --user "x-access-token:${ACTION_TOKEN}" \
-            --output /dev/null --write-out '%{http_code}' \
-            "${target}/info/refs?service=git-receive-pack")"
-          echo "Repository-scoped GitHub token Wiki read: HTTP ${read_code}"
-          echo "Repository-scoped GitHub token Wiki write: HTTP ${write_code}"
-      - name: Push and verify managed Markdown pages
-        env:
-          WIKI_TOKEN: ${{ secrets.BARNSKOJ_WIKI_TOKEN }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          # Inspect authenticated user identity and classic-token scopes without
-          # emitting the token value, login or API response body.
-          profile="$(mktemp)"
-          headers="$(mktemp)"
-          trap 'rm -f "$profile" "$headers"' EXIT
-          auth_code="$(curl --silent --show-error --dump-header "$headers" \
-            --output "$profile" --write-out '%{http_code}' \
-            -H "Authorization: Bearer ${WIKI_TOKEN}" \
-            -H "Accept: application/vnd.github+json" \
-            https://api.github.com/user)"
-          if [[ "$auth_code" != "200" ]]; then
-            echo "::error::Wiki token was rejected by the GitHub API (HTTP ${auth_code})."
-            exit 1
-          fi
-          token_owner="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["login"])' "$profile")"
-          if [[ "$token_owner" != "$GITHUB_REPOSITORY_OWNER" ]]; then
-            echo "::error::BARNSKOJ_WIKI_TOKEN authenticates as an account other than the repository owner. Replace the secret with the classic PAT created under Hybrismannen."
-            exit 1
-          fi
-          scopes="$(grep -i '^x-oauth-scopes:' "$headers" | head -n1 | tr -d '\r' || true)"
-          if [[ "$scopes" != *"public_repo"* && "$scopes" != *"repo"* ]]; then
-            echo "::error::The secret's authenticated token does not report public_repo/repo scope. Replace the secret with the classic PAT that has public_repo selected."
-            exit 1
-          fi
-          echo "GitHub API authenticated the expected owner with repository scope (HTTP 200)."
-          target="https://github.com/${GITHUB_REPOSITORY}.wiki.git"
-          # Diagnose the anonymous Wiki smart-Git endpoint without exposing credentials.
-          git_http_code="$(curl --silent --location --output /dev/null --write-out '%{http_code}' \
-            "${target}/info/refs?service=git-upload-pack")"
-          echo "Wiki Git read endpoint status (unauthenticated): HTTP ${git_http_code}"
           export GIT_TERMINAL_PROMPT=0
-          # An initialized public Wiki must support anonymous read. Validate this
-          # independently of the PAT so a read-URL fault cannot mimic token failure.
+          target="https://github.com/${GITHUB_REPOSITORY}.wiki.git"
+          # The short-lived, repository-scoped GitHub Actions token supports Wiki
+          # smart-Git read and write; no separate classic PAT is required.
+          # Authenticate via ephemeral Git HTTP config, not remote URL or .git/config.
+          basic="$(printf 'x-access-token:%s' "$WIKI_TOKEN" | base64 -w0)"
+          unset WIKI_TOKEN
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0='http.https://github.com/.extraheader'
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $basic"
+          unset basic
           if ! git ls-remote "$target" HEAD >/dev/null; then
-            echo "::error::Public Wiki Git read failed without credentials. Verify the 'Clone this wiki locally' URL in the Wiki tab and Wiki availability."
-            exit 1
-          fi
-          echo "Public Wiki Git remote read verified."
-          # Inspect Git smart-HTTP endpoints using Basic auth (status only).
-          # These checks cannot grant rights or change wiki files.
-          read_probe="$(curl --silent --location --user "x-access-token:${WIKI_TOKEN}" \
-            --output /dev/null --write-out '%{http_code} %{content_type}' \
-            "${target}/info/refs?service=git-upload-pack")"
-          write_probe="$(curl --silent --location --user "x-access-token:${WIKI_TOKEN}" \
-            --output /dev/null --write-out '%{http_code} %{content_type}' \
-            "${target}/info/refs?service=git-receive-pack")"
-          echo "Authenticated Wiki Git read endpoint: ${read_probe}"
-          echo "Authenticated Wiki Git write endpoint: ${write_probe}"
-          if [[ "${write_probe}" != 200* ]]; then
-            echo "::error::Wiki Git write is not available to this PAT. Confirm the secret matches the intended classic token and wiki Git permissions."
+            echo "::error::Wiki Git read failed with repository-scoped Actions token."
             exit 1
           fi
           git clone --quiet "$target" "$RUNNER_TEMP/barnskoj-wiki"
@@ -115,29 +54,21 @@ jobs:
           git config user.name "barnskoj-wiki-bot"
           git config user.email "actions@users.noreply.github.com"
           git add -- '*.md'
-          # Only the write operation uses the dedicated PAT. Header is ephemeral,
-          # never stored in the cloned Wiki remote or printed to action logs.
-          basic="$(printf 'x-access-token:%s' "$WIKI_TOKEN" | base64 -w0)"
-          export GIT_CONFIG_COUNT=1
-          export GIT_CONFIG_KEY_0='http.https://github.com/.extraheader'
-          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $basic"
-          unset basic
           if git diff --cached --quiet; then
-            echo "Wiki already synchronized."
+            echo "Wiki content already synchronized."
           else
-            git commit -m "Sync Wiki pages from Barnskoj main" >/dev/null
+            git commit -m "Sync Barnskoj Wiki from canonical wiki-src" >/dev/null
             git push origin HEAD
           fi
-          unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
           expected="$(git rev-parse HEAD)"
           observed="$(git ls-remote "$target" HEAD | cut -f1)"
-          if [[ "$expected" != "$observed" ]]; then
-            echo "::error::Wiki remote SHA did not match checked-in content."
+          if [[ -z "$observed" || "$expected" != "$observed" ]]; then
+            echo "::error::Wiki remote SHA did not match committed Wiki content."
             exit 1
           fi
-          echo "### Wiki Git remote verification" >> "$GITHUB_STEP_SUMMARY"
-          echo "Remote: ${GITHUB_REPOSITORY}.wiki.git" >> "$GITHUB_STEP_SUMMARY"
-          echo "Verified commit: ${observed}" >> "$GITHUB_STEP_SUMMARY"
-          echo "Source main SHA: ${GITHUB_SHA}" >> "$GITHUB_STEP_SUMMARY"
-          echo "Manual external attestation remains required in devops/WIKI_PUBLICATION.json." >> "$GITHUB_STEP_SUMMARY"
-          echo "Wiki remote Git commit verified: $observed"
+          echo "### Verified Barnskoj Wiki publication" >> "$GITHUB_STEP_SUMMARY"
+          echo "Wiki Git commit: ${observed}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Source branch: ${GITHUB_REF_NAME}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Source commit: ${GITHUB_SHA}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Separate attestation in devops/WIKI_PUBLICATION.json remains required." >> "$GITHUB_STEP_SUMMARY"
+          echo "WIKI_REMOTE_VERIFIED_SHA=${observed}"

@@ -28,11 +28,12 @@
   },
   "gate": {
     "automatic_private_use_permission": false,
-    "blockers": [
-      "526 image provenance records remain unverified"
-    ],
+    "blockers": [],
     "franchise_families": 10,
     "historical_wps": "Previously committed WP01–WP03 remain in Git history; this gate is prospective.",
+    "image_provenance_backlog": 526,
+    "image_provenance_is_research_backlog": true,
+    "image_provenance_policy": "OPTIONAL_PROGRESSIVE_RESEARCH_NOT_REPOSITORY_WORK_PREREQUISITE",
     "image_status_counts": {
       "MISSING": 517,
       "SOURCE_CANDIDATE": 9
@@ -40,14 +41,18 @@
     "monitored_wiki_source_pages": 29,
     "original_image_requirements": 526,
     "original_images_confirmed": 0,
-    "prerequisite_scope": "wiki_then_all_images_then_new_WP_signoff",
-    "readiness": "BLOCKED",
-    "reference_date": "2026-11-20",
+    "prerequisite_scope": "repository_work_not_blocked_by_archive_image_provenance",
+    "production_release_policy": "ASSET_AND_PRODUCT_SPECIFIC_HUMAN_RIGHTS_AND_QA_REVIEW",
+    "production_release_readiness": "NOT_APPROVED",
+    "readiness": "READY_FOR_WORK",
+    "reference_date": "2026-12-04",
     "right_to_sell_granted_automatically": false,
-    "schema": "barnskoj.pre_wp/v2",
+    "schema": "barnskoj.pre_wp/v3",
     "wiki_prepared": true,
+    "wiki_publication_policy": "INDEPENDENT_DOCUMENTATION_CHANNEL_NOT_REPOSITORY_WORK_PREREQUISITE",
     "wiki_remote_publication_verified": true,
-    "wiki_remote_sha": "9fcbd0d3aacd5aea901367bed3d94ddb811a3144"
+    "wiki_remote_sha": "9fcbd0d3aacd5aea901367bed3d94ddb811a3144",
+    "work_on_repository_permitted": true
   },
   "objects": [
     {

@@ -15,6 +15,7 @@ CMDS=[
  ("WP03 vector layout and solutions",["scripts/validate_svg_prototypes.py"]),
  ("WP03 publication and rights",["scripts/validate_production.py"]),
  ("Sourcing source-links and images",["scripts/validate_source_model.py"]),
+ ("Complete 526-target research manifest",["scripts/build_provenance_manifest.py","--check"]),
  ("Primary-source lead referential integrity",["scripts/validate_provenance_leads.py"]),
  ("Rights ledger reproducibility",["scripts/build_rights.py","--check"]),
  ("Wiki pages reproducibility",["scripts/build_wiki.py","--check"]),

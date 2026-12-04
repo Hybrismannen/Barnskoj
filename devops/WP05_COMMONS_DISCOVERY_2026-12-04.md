@@ -23,17 +23,17 @@ Each completed run has an independent downloadable CSV under **Actions > run > A
 | Run number | GitHub Actions run | Target offset | Requested maximum |
 | --- | --- | ---: | ---: |
 | 1 | [47248904881](https://github.com/Hybrismannen/Barnskoj/actions/runs/47248904881) | 0 | 12 |
-| 2 | [47249012328](https://github.com/Hybrismannen/Barnskoj/actions/runs/47249012328) | 12 | 50 |
-| 3 | [47249012716](https://github.com/Hybrismannen/Barnskoj/actions/runs/47249012716) | 62 | 50 |
-| 4 | [47249012753](https://github.com/Hybrismannen/Barnskoj/actions/runs/47249012753) | 112 | 50 |
-| 5 | [47249182314](https://github.com/Hybrismannen/Barnskoj/actions/runs/47249182314) | 162 | 50 |
-| 6 | [47249182435](https://github.com/Hybrismannen/Barnskoj/actions/runs/47249182435) | 212 | 50 |
+| 2 | [47249012328](https://github.com/Hybrismannen/Barnskoj/actions/runs/47249012328) | 62 | 50 |
+| 3 | [47249012716](https://github.com/Hybrismannen/Barnskoj/actions/runs/47249012716) | 112 | 50 |
+| 4 | [47249012753](https://github.com/Hybrismannen/Barnskoj/actions/runs/47249012753) | 12 | 50 |
+| 5 | [47249182314](https://github.com/Hybrismannen/Barnskoj/actions/runs/47249182314) | 212 | 50 |
+| 6 | [47249182435](https://github.com/Hybrismannen/Barnskoj/actions/runs/47249182435) | 162 | 50 |
 | 7 | [47249182561](https://github.com/Hybrismannen/Barnskoj/actions/runs/47249182561) | 262 | 50 |
-| 8 | [47249329065](https://github.com/Hybrismannen/Barnskoj/actions/runs/47249329065) | 312 | 50 |
-| 9 | [47249329435](https://github.com/Hybrismannen/Barnskoj/actions/runs/47249329435) | 362 | 50 |
+| 8 | [47249329065](https://github.com/Hybrismannen/Barnskoj/actions/runs/47249329065) | 362 | 50 |
+| 9 | [47249329435](https://github.com/Hybrismannen/Barnskoj/actions/runs/47249329435) | 312 | 50 |
 | 10 | [47249329822](https://github.com/Hybrismannen/Barnskoj/actions/runs/47249329822) | 412 | 50 |
-| 11 | [47249480480](https://github.com/Hybrismannen/Barnskoj/actions/runs/47249480480) | 462 | 50 |
-| 12 | [47249480623](https://github.com/Hybrismannen/Barnskoj/actions/runs/47249480623) | 512 | 50 (14 targets remaining) |
+| 11 | [47249480480](https://github.com/Hybrismannen/Barnskoj/actions/runs/47249480480) | 512 | 50 (14 targets remaining) |
+| 12 | [47249480623](https://github.com/Hybrismannen/Barnskoj/actions/runs/47249480623) | 512 | 50 |
 
 **Artifact retention:** 30 days from the respective run. A 1,021-row consolidated CSV and aggregate JSON were produced for the requesting conversation; the 993 candidates plus 28 no-hit records are not a licensable image catalogue.
 

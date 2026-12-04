@@ -1,0 +1,40 @@
+name: Barnskoj Commons provenance discovery (candidates only)
+on:
+  workflow_dispatch:
+    inputs:
+      offset:
+        description: 'Offset in priority-sorted 526-target research manifest'
+        required: false
+        default: '0'
+        type: string
+      max_targets:
+        description: 'Targets per batch (1-50)'
+        required: false
+        default: '12'
+        type: string
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate source manifest
+        run: python scripts/build_provenance_manifest.py --check
+      - name: Search Wikimedia Commons file metadata
+        env:
+          OFFSET: ${{ inputs.offset || '0' }}
+          MAX_TARGETS: ${{ inputs.max_targets || '12' }}
+        run: |
+          python scripts/batch_discover_commons.py --offset "$OFFSET" --max-targets "$MAX_TARGETS" --max-results 2 --output artifacts/commons-candidates.csv
+      - name: Upload source candidates (not approved images)
+        uses: actions/upload-artifact@v4
+        with:
+          name: commons-candidates-${{ github.run_id }}
+          path: artifacts/commons-candidates.csv
+          if-no-files-found: error
+          retention-days: 30

@@ -15,6 +15,10 @@ Barnskoj är ett arbetsnamn även för vuxna aktiviteter: lekfullt skapande för
 - **Stavning:** Nostalgeresqua är ett avsiktligt nyskapat namn och ska inte normaliseras eller översättas.
 - **Avgränsning:** Varumärkeslinjen är inte Barnskojs nya övergripande namn och omfattar inte barnens aktivitetsböcker. Detta är ett internt varumärkesbeslut, inte en juridisk varumärkesregistrering eller rättighetsklarering. Befintliga produktions- och publiceringsgrindar kvarstår.
 
+## Grafisk produktionsstandard
+
+[Memo tu Memo – Design Manual v1.0 och referensregister MTM-REF-001](design/MTM-DESIGN-MANUAL-v1.0.md) är den godkända visuella standarden för seriens vuxenmålarbilder. Det faktiska referensoriginalet finns i ansvarigs privata filbibliotek; offentlig publicering av bilden är inte godkänd. Jämför varje nytt motiv direkt mot referensen och följ manualens QA.
+
 ## Utgåvor
 - **Prick till prick**: komplexa konturer, ikoniska föremål och miljöer, nummerbanor och bildmysterier.
 - **Mandala & mönster**: fristående geometriska originalmönster med ett årtiondes färg-, form- och materialassociationer; trycks i svartvitt att färglägga.

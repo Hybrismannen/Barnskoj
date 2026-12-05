@@ -1,0 +1,9 @@
+# Harvest checkpoint R7 — 2026-12-05
+
+Read main research directory, R2 source ledger, source map, R1 audit and R4–R6 checkpoints before selecting WHS-005. Reopened UCL SSEES index (1762 rendered lines): https://www.ucl.ac.uk/library/using-library/libraries-and-study-spaces/ssees-library/bain-graffy-film-collection/animation-russia-soviet-union-central-and-eastern-europe
+
+Covered lines 756–936: Poland (38 observations) and Romania (2). All 28 Polish anthology members matched individual entries, including source spelling differences Szkola/Szkoła, Podróz/Podróż and liczba/liczbą. No additional compilation-only records identified in this section. Retained multiple holding references and duration variants for Katedra (399/360 seconds), Szkola (420/444), Dom (660/687); not separate works. Source heading spelling Jabloński retained pending authority reconciliation. Library geographical grouping is not production nationality; Loving Vincent and Romanian mixed-media documentary works require format, origin and audience review. Source metadata only, not independent claim acceptance.
+
+Data: ucl-ssees-animation-holdings-r7.csv, commit 2f2e5eb5244d8645761ea5fd8c1d7fecee0eb6bc. 40 distinct title-year keys, zero exact NFC case-insensitive overlaps with 203 R4–R6 rows. Cross-source semantic reconciliation remains pending. Cumulative reported research rows 914 + 40 = 954, not unique works. Rights HOLD and audience UNREVIEWED. No canonical files or governance modified, no canonical build executed.
+
+WHS-005 NOT_EXHAUSTED: resume at line 937 Russia/Soviet Union, including propaganda compilations, individual films, and cross-regional holdings; reconcile compilation entries against individual entries before staging. Earlier Austria/Bosnia and Czechoslovak compilation backlog remain. Other registered sources not rechecked this run; previous blockers remain. No prior factual claim superseded this run.

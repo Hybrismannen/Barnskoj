@@ -1,0 +1,11 @@
+# Harvest checkpoint R12 — 2026-12-14
+
+Read main R2 source ledger and all eight subsequent checkpoints R4–R11 before selecting WHS-005. Reopened public UCL index (1761 rendered lines), https://www.ucl.ac.uk/library/using-library/libraries-and-study-spaces/ssees-library/bain-graffy-film-collection/animation-russia-soviet-union-central-and-eastern-europe . Recounted R4–R11 CSVs: 77+55+71+40+69+45+50+13=420 rows.
+
+Reconciled lines 937–968 against staged UCL holding titles and call numbers: 39 propaganda compilation members (7+15+6+11), 38 matched, one previously unstaged: Chto skazal XII s´´ezd Partii o kooperatsii, c. 1925, DVD-1234, 231 seconds, director unknown. Staged one observation in ucl-ssees-animation-holdings-r12.csv, commit 093b87fee93b6448d17300289ee4c709a8d64d16. Fourmations: 18 animation members matched (7+9+2), documentary introduction excluded; Shakespeare: 12 members matched (4+5+3). Total 69 animation/member entries, 68 matched to prior observations, one newly staged. This is source-level reconciliation, not independent work verification.
+
+Hotel E (compilation 1991, 1680 seconds) matches R5 Hotell E (1992, 1710 seconds, same V-403); preserve discrepancy, do not split work. Teatr Papy Karlo compilation 1989 vs R8 1988, already flagged. Breakfast on the Grass / Zavtrak na trave matches R9 Eine murul (1987, V-404; compilation 1500 vs staged 1497 seconds). Do not overwrite source values. All rights HOLD, audience UNREVIEWED.
+
+Coverage ledger correction: WHS-005 historical R2 RETRIEVAL_FAILED is superseded for current access by PAGE_OBSERVED (2026-12-14); extraction remains NOT_EXHAUSTED. Other 30 registered source statuses not freshly assessed. This checkpoint is an additive coverage update, preserving historical R2 snapshot. 421 UCL observations now; reported cumulative staging 1132 (not unique works; non-UCL counts carried forward). No canonical build, generated views, rights or governance changes. Cross-source deduplication and independent acceptance pending.
+
+Next: Tsekhanovskii compilation lines 1579–1582, earlier Czechoslovak compilations, Austria/Bosnia, Alexeieff member list. Then WHS-004 permitted dataset, WHS-015 decades and ACAS remaining periods. No source exhausted.
